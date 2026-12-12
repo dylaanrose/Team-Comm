@@ -1,0 +1,32 @@
+import { Cinema } from "@/components/Cinema";
+import { Contact } from "@/components/Contact";
+import { Faq } from "@/components/Faq";
+import { GrandChelem } from "@/components/GrandChelem";
+import { Hero } from "@/components/Hero";
+import { Marquee } from "@/components/Marquee";
+import { OffersList } from "@/components/OffersList";
+import { RowList } from "@/components/RowList";
+import { Section } from "@/components/Section";
+import { Showcase } from "@/components/Showcase";
+import { Steps } from "@/components/Steps";
+import { Viewfinder } from "@/components/Viewfinder";
+import { constat, etapesAccueil, faqAccueil, photos } from "@/content/site";
+
+export default function Accueil() {
+  return (
+    <>
+      <Hero eyebrow="L’agence créative au service du sport" lines={["Votre club vit", "chaque week-end.", "Montrez-le."]}
+        lead={"Communication sur les réseaux, site web, ou les deux : La Team Comm donne à votre club amateur l’image qu’il mérite."}
+        cta={{ label: "Découvrir les offres", href: "#offres" }} aside={<Viewfinder />} photo={photos.terrain.src} />
+      <Marquee />
+      <Cinema />
+      <Section id="constat" n="01" label="Constat" title={"Pas de community manager ? C’est normal."}><RowList rows={constat} /></Section>
+      <Section id="offres" n="02" label="Offres" title="Trois façons de nous confier votre image"><OffersList /></Section>
+      <GrandChelem />
+      <Section id="methode" n="03" label="Méthode" title="Un démarrage en quatre étapes"><Steps items={etapesAccueil} /></Section>
+      <Section id="realisations" n="04" label="Réalisations" title="Ce que ça donne sur le terrain"><Showcase /></Section>
+      <Section id="faq" n="05" label="Questions" title="Ce que les clubs nous demandent"><Faq items={faqAccueil} /></Section>
+      <Contact n="06" />
+    </>
+  );
+}

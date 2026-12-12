@@ -1,0 +1,279 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--violet:#7b3cff;--bleu:#00b3ff;--noir:#0a0a0a;--blanc:#f5f5f5;--rec:#f70504;--ground:#0a0a0a;--surface:#15151c;--ink:#f5f5f5;--muted:#a3a3b2;--line:#2a2a35;--space-4:4px;--space-8:8px;--space-16:16px;--space-24:24px;--space-40:40px;--space-64:64px;--radius-sm:6px;--radius-md:12px;--radius-lg:20px;--degrade-identitaire:linear-gradient(90deg, #7b3cff, #00b3ff);--font-display:"Bebas Neue", Impact, sans-serif;--font-sans:Inter, system-ui, sans-serif;--text-display-xl:400 96px/0.95 var(--font-display);--text-display-lg:400 64px/1 var(--font-display);--text-display-md:400 40px/1.05 var(--font-display);--text-label:600 12px/16px var(--font-sans);--text-body:400 16px/24px var(--font-sans);--text-body-strong:600 16px/24px var(--font-sans);--text-caption:400 13px/18px var(--font-sans);}}</style>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La Team Comm, site web</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A;color:#F5F5F5;font-family:Inter,system-ui,sans-serif}
+html{scroll-behavior:smooth}
+a{color:#00B3FF}a:hover{color:#F5F5F5}
+:focus-visible{outline:3px solid #00B3FF;outline-offset:3px}
+section[id]{scroll-margin-top:72px}
+summary::-webkit-details-marker{display:none}
+.d{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:.92;margin:0}
+.e{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#A3A3B2}
+.m{color:#A3A3B2}
+.btn{transition:translate .2s,background .2s,color .2s,border-color .2s}.btn:hover{translate:0 -2px;background:#F5F5F5!important;color:#0A0A0A!important;border-color:#F5F5F5!important}
+.lk{transition:background .3s,padding .3s}.lk:hover{background:#15151C;padding-left:24px!important;padding-right:24px!important}.lk .ar{transition:translate .3s}.lk:hover .ar{translate:10px 0}
+.col{transition:background .25s}.col:hover{background:#15151C}
+.pick{transition:border-color .2s,background .2s}.pick:hover{border-color:#00B3FF!important}
+.chev{transition:rotate .25s}details[open] .chev{rotate:45deg}
+@keyframes rise{from{translate:0 105%}to{translate:0 0}}
+@keyframes up{from{opacity:0;translate:0 20px}to{opacity:1;translate:none}}
+@keyframes pop{from{opacity:0;translate:0 12px}to{opacity:1;translate:none}}
+@keyframes rec{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-24px)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ln{display:block;overflow:hidden;white-space:nowrap;line-height:1.02;margin-top:-.12em}.ln>span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+.in{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1) backwards}
+.play{transform-origin:left;animation:grow 3.6s linear both}
+@supports (animation-timeline:view()){.rv{animation:up 1s both;animation-timeline:view();animation-range:entry 0% entry 40%}.rule{transform-origin:left;animation:grow 1s both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@media (max-width:860px){.navlinks{display:none}.side{display:none}}
+@media (max-width:520px){.wm{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div style="width:100%;overflow-x:clip;background:#0A0A0A;color:#F5F5F5;font-size:17px;line-height:1.6">
+
+<header style="position:sticky;top:0;z-index:10;background:#0A0A0AE6;backdrop-filter:blur(12px);border-bottom:1px solid #2A2A35">
+<div style="max-width:1280px;margin:0 auto;padding:10px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F5F5F5;min-height:44px"><img src="./assets/3883a4e042907f14ea61444e4e9b1ce4.jpg" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover"><span class="wm d" style="font-size:26px;letter-spacing:.04em;line-height:1">LA TEAM COMM</span></a>
+<nav class="navlinks" aria-label="Navigation principale" style="display:flex;gap:32px;font-size:15px;font-weight:600">
+<a href="Communication.dc.html" style="color:#F5F5F5;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent">Communication</a>
+<a href="SiteWeb.dc.html" style="color:#F5F5F5;text-decoration:none;padding:10px 0;border-bottom:2px solid #00B3FF">Site web</a>
+<a href="#grand-chelem" style="color:#F5F5F5;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent">Grand Chelem</a>
+<a href="#contact" style="color:#F5F5F5;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent">Contact</a>
+</nav>
+<a class="btn" href="#contact" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;padding:0 30px;background:#00B3FF;color:#0A0A0A;border:2px solid #00B3FF;font-weight:700;font-size:16px;text-decoration:none;transform:skewX(-10deg);min-height:44px;padding:0 20px;font-size:15px;white-space:nowrap"><span style="display:inline-block;transform:skewX(10deg)">Parler de mon club</span></a>
+</div>
+</header>
+
+<section id="top" style="position:relative;overflow:clip;padding:clamp(48px,6vw,88px) clamp(20px,4vw,48px) clamp(48px,6vw,80px)">
+<div aria-hidden="true" style="position:absolute;right:-240px;top:-300px;width:820px;height:820px;border-radius:50%;border:2px solid #7B3CFF;opacity:.5;animation:drift 16s ease-in-out infinite"></div>
+<div style="position:relative;max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(40px,5vw,72px)">
+<div style="flex:999 1 620px;min-width:0">
+<div class="in" style="display:flex;align-items:center;gap:10px;margin-bottom:28px"><span aria-hidden="true" style="display:inline-block;width:8px;height:20px;background:linear-gradient(#7B3CFF,#00B3FF);transform:skewX(-20deg)"></span><span aria-hidden="true" style="display:inline-block;width:8px;height:20px;background:linear-gradient(#7B3CFF,#00B3FF);transform:skewX(-20deg)"></span><span class="e" style="color:#00B3FF;margin-left:4px">Service 02 · Site web</span></div>
+<h1 class="d" style="font-size:clamp(56px,8.4vw,132px);line-height:.86"><span class="ln"><span style="animation-delay:0.0s">UN SITE</span></span><span class="ln"><span style="animation-delay:0.1s">À LA HAUTEUR</span></span><span class="ln"><span style="animation-delay:0.2s;color:#00B3FF">DU CLUB.</span></span></h1>
+<p class="in m" style="margin:28px 0 0;max-width:540px;font-size:clamp(17px,1.5vw,20px);animation-delay:.35s">Équipes, calendrier, partenaires, inscriptions&nbsp;: un site à vos couleurs, que vos bénévoles mettent à jour sans nous appeler.</p>
+<div class="in" style="display:flex;flex-wrap:wrap;gap:16px 22px;margin-top:36px;padding-left:6px;animation-delay:.45s"><a class="btn" href="#packs" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;padding:0 30px;background:#00B3FF;color:#0A0A0A;border:2px solid #00B3FF;font-weight:700;font-size:16px;text-decoration:none;transform:skewX(-10deg);"><span style="display:inline-block;transform:skewX(10deg)">Voir les packs</span></a><a class="btn" href="#contact" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;padding:0 30px;background:transparent;color:#F5F5F5;border:2px solid #F5F5F5;font-weight:700;font-size:16px;text-decoration:none;transform:skewX(-10deg);"><span style="display:inline-block;transform:skewX(10deg)">Réserver 20 minutes</span></a></div>
+</div>
+
+<div class="in" style="flex:1 1 420px;max-width:560px;margin:0 auto;animation-delay:.3s">
+<div style="border:1px solid #2A2A35;border-radius:8px;overflow:hidden;background:#15151C">
+<div aria-hidden="true" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #2A2A35"><span style="width:10px;height:10px;border-radius:50%;background:#2A2A35"></span><span style="width:10px;height:10px;border-radius:50%;background:#2A2A35"></span><span style="width:10px;height:10px;border-radius:50%;background:#2A2A35"></span><span class="m" style="flex:1;margin-left:12px;height:26px;background:#0A0A0A;font-size:13px;display:flex;align-items:center;padding:0 14px">www.[votre-club].fr</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid #2A2A35"><span class="d" style="font-size:24px;line-height:1">VOTRE CLUB</span><span class="m" style="display:flex;gap:16px;font-size:13px"><span>Équipes</span><span>Calendrier</span><span>Partenaires</span></span></div>
+<div style="height:300px;box-sizing:border-box;padding:26px 24px">
+<sc-if value="{{ isS0 }}" hint-placeholder-val="{{ true }}">
+<div class="pop" style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div class="e" style="color:#00B3FF">Prochain match</div><div class="d" style="font-size:clamp(40px,4.6vw,60px)">VOTRE CLUB <span class="m">vs</span> <span style="color:#00B3FF">L’ADVERSAIRE</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;border-top:1px solid #2A2A35;font-size:15px"><span style="font-weight:600;letter-spacing:.06em">SAMEDI · 18 H · À DOMICILE</span><span class="m">Seniors A</span></div></div>
+</sc-if>
+<sc-if value="{{ isS1 }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div class="e" style="color:#00B3FF">Résultats du week-end</div><div><div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #2A2A35"><span>Seniors A</span><span class="d" style="font-size:28px;line-height:1">3 – 1</span></div><div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #2A2A35"><span>U15</span><span class="d" style="font-size:28px;line-height:1">2 – 2</span></div><div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #2A2A35;border-bottom:1px solid #2A2A35"><span>U13</span><span class="d" style="font-size:28px;line-height:1">4 – 0</span></div></div><div class="m" style="font-size:14px">Mis à jour par vos bénévoles, en deux minutes</div></div>
+</sc-if>
+<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="height:100%;display:flex;flex-direction:column;justify-content:space-between"><div class="e" style="color:#00B3FF">Inscriptions</div><div class="d" style="font-size:clamp(40px,4.6vw,60px)">REJOIGNEZ LE CLUB</div><div style="display:flex;align-items:center;gap:16px"><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:#00B3FF;color:#0A0A0A;font-weight:700;font-size:15px">Je m’inscris</span><span class="m" style="font-size:14px">Formulaire en ligne</span></div></div>
+</sc-if>
+</div>
+</div>
+<div style="display:flex;justify-content:center;gap:4px;margin-top:10px">
+<button type="button" aria-label="Voir le prochain match" onClick="{{ go0 }}" style="width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="width:28px;height:4px;background:{{ d0 }}"></span></button>
+<button type="button" aria-label="Voir les résultats" onClick="{{ go1 }}" style="width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="width:28px;height:4px;background:{{ d1 }}"></span></button>
+<button type="button" aria-label="Voir les inscriptions" onClick="{{ go2 }}" style="width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="width:28px;height:4px;background:{{ d2 }}"></span></button>
+</div>
+</div>
+</div>
+</section>
+<div aria-hidden="true" style="overflow:hidden;border-top:1px solid #2A2A35;padding:16px 0">
+<div class="d" style="display:flex;width:max-content;animation:marq 34s linear infinite;font-size:36px;line-height:1;white-space:nowrap"><span style="padding-right:44px">AFFICHES <span style="color:#7B3CFF">//</span> RÉSULTATS <span style="color:#00B3FF">//</span> PHOTOS <span style="color:#7B3CFF">//</span> REELS <span style="color:#00B3FF">//</span> SITES WEB <span style="color:#7B3CFF">//</span> SPONSORS <span style="color:#00B3FF">//</span> IMAGE DE MARQUE <span style="color:#7B3CFF">//</span></span><span style="padding-right:44px">AFFICHES <span style="color:#7B3CFF">//</span> RÉSULTATS <span style="color:#00B3FF">//</span> PHOTOS <span style="color:#7B3CFF">//</span> REELS <span style="color:#00B3FF">//</span> SITES WEB <span style="color:#7B3CFF">//</span> SPONSORS <span style="color:#00B3FF">//</span> IMAGE DE MARQUE <span style="color:#7B3CFF">//</span></span></div>
+</div>
+<section id="contenu" style="background:#0A0A0A;border-top:1px solid #2A2A35;padding:clamp(56px,7vw,104px) clamp(20px,4vw,48px)">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px 48px">
+<div class="side e" style="flex:0 0 170px;padding-top:12px"><span style="color:#00B3FF">01</span>&nbsp;&nbsp;Contenu</div>
+<div style="flex:999 1 560px;min-width:0"><h2 class="d rv" style="font-size:clamp(40px,5.6vw,80px);max-width:920px">TOUT CE QU’ON CHERCHE SUR LE SITE D’UN CLUB</h2><div style="margin-top:40px;border-bottom:1px solid #2A2A35"><div class="rv" style="display:flex;flex-wrap:wrap;gap:8px 40px;padding:26px 0;border-top:1px solid #2A2A35"><h3 class="d" style="flex:1 1 280px;font-size:34px;line-height:1">ÉQUIPES ET ENCADREMENT</h3><p class="m" style="flex:2 1 360px;margin:0">Chaque équipe a sa page&nbsp;: effectif, entraîneurs, créneaux d’entraînement.</p></div><div class="rv" style="display:flex;flex-wrap:wrap;gap:8px 40px;padding:26px 0;border-top:1px solid #2A2A35"><h3 class="d" style="flex:1 1 280px;font-size:34px;line-height:1">CALENDRIER ET RÉSULTATS</h3><p class="m" style="flex:2 1 360px;margin:0">Le prochain match et les scores du week-end, mis à jour en deux minutes.</p></div><div class="rv" style="display:flex;flex-wrap:wrap;gap:8px 40px;padding:26px 0;border-top:1px solid #2A2A35"><h3 class="d" style="flex:1 1 280px;font-size:34px;line-height:1">ACTUALITÉS</h3><p class="m" style="flex:2 1 360px;margin:0">Les temps forts du club, repris de vos réseaux pour ne rien écrire deux fois.</p></div><div class="rv" style="display:flex;flex-wrap:wrap;gap:8px 40px;padding:26px 0;border-top:1px solid #2A2A35"><h3 class="d" style="flex:1 1 280px;font-size:34px;line-height:1">PARTENAIRES</h3><p class="m" style="flex:2 1 360px;margin:0">Une page dédiée à vos sponsors, avec leur logo et un lien vers leur site.</p></div><div class="rv" style="display:flex;flex-wrap:wrap;gap:8px 40px;padding:26px 0;border-top:1px solid #2A2A35"><h3 class="d" style="flex:1 1 280px;font-size:34px;line-height:1">INSCRIPTIONS ET CONTACT</h3><p class="m" style="flex:2 1 360px;margin:0">Un formulaire en ligne pour les nouvelles licences et les demandes d’essai.</p></div><div class="rv" style="display:flex;flex-wrap:wrap;gap:8px 40px;padding:26px 0;border-top:1px solid #2A2A35"><h3 class="d" style="flex:1 1 280px;font-size:34px;line-height:1">ADAPTÉ AU TÉLÉPHONE</h3><p class="m" style="flex:2 1 360px;margin:0">La majorité de vos visiteurs arrivent depuis leur mobile&nbsp;: le site est pensé pour eux d’abord.</p></div></div></div>
+</div>
+</section>
+<section id="packs" style="background:#0A0A0A;border-top:1px solid #2A2A35;padding:clamp(56px,7vw,104px) clamp(20px,4vw,48px)">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px 48px">
+<div class="side e" style="flex:0 0 170px;padding-top:12px"><span style="color:#00B3FF">02</span>&nbsp;&nbsp;Packs</div>
+<div style="flex:999 1 560px;min-width:0"><h2 class="d rv" style="font-size:clamp(40px,5.6vw,80px);max-width:920px">DEUX SITES, UN SUIVI</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:40px;border-top:1px solid #F5F5F5;border-right:1px solid #2A2A35;border-bottom:1px solid #2A2A35"><div class="col pop" style="display:flex;flex-direction:column;padding:32px 28px;border-left:1px solid #2A2A35;animation-delay:0s">
+<div class="e" style="color:#00B3FF">Une page</div>
+<h3 class="d" style="font-size:44px;margin-top:10px">SITE EXPRESS</h3>
+<div class="d" style="font-size:96px;margin-top:18px">690&nbsp;€</div>
+<div class="m" style="font-size:15px">une fois</div>
+<p class="m" style="margin:18px 0 0;font-size:16px">L’essentiel du club sur une seule page, pour exister en ligne.</p>
+<ul style="margin:20px 0 32px;padding:0;list-style:none;font-size:16px;border-bottom:1px solid #2A2A35"><li style="padding:10px 0;border-top:1px solid #2A2A35">Une page complète à vos couleurs</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Présentation, équipes, contact</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Partenaires et liens vers vos réseaux</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Adapté au téléphone</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Mise en ligne sur votre nom de domaine</li></ul>
+<div style="margin-top:auto;padding-left:6px"><a class="btn" href="#contact" onClick="{{ pickExp }}" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;padding:0 30px;background:transparent;color:#F5F5F5;border:2px solid #F5F5F5;font-weight:700;font-size:16px;text-decoration:none;transform:skewX(-10deg);"><span style="display:inline-block;transform:skewX(10deg)">Choisir Site Express</span></a></div>
+</div><div class="col pop" style="display:flex;flex-direction:column;padding:32px 28px;border-left:1px solid #2A2A35;animation-delay:0.08s">
+<div class="e" style="color:#00B3FF">Site complet</div>
+<h3 class="d" style="font-size:44px;margin-top:10px">SITE CLUB</h3>
+<div class="d" style="font-size:96px;margin-top:18px">1&nbsp;490&nbsp;€</div>
+<div class="m" style="font-size:15px">une fois</div>
+<p class="m" style="margin:18px 0 0;font-size:16px">Le site complet du club, que vos bénévoles font vivre.</p>
+<ul style="margin:20px 0 32px;padding:0;list-style:none;font-size:16px;border-bottom:1px solid #2A2A35"><li style="padding:10px 0;border-top:1px solid #2A2A35">Jusqu’à 8 pages à vos couleurs</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Calendrier et résultats</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Actualités et galerie photo</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Page partenaires</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Formulaire d’inscription en ligne</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Formation de 1&nbsp;h pour vos bénévoles</li></ul>
+<div style="margin-top:auto;padding-left:6px"><a class="btn" href="#contact" onClick="{{ pickClub }}" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;padding:0 30px;background:#00B3FF;color:#0A0A0A;border:2px solid #00B3FF;font-weight:700;font-size:16px;text-decoration:none;transform:skewX(-10deg);"><span style="display:inline-block;transform:skewX(10deg)">Choisir Site Club</span></a></div>
+</div><div class="col pop" style="display:flex;flex-direction:column;padding:32px 28px;border-left:1px solid #2A2A35;animation-delay:0.16s">
+<div class="e" style="color:#00B3FF">En option</div>
+<h3 class="d" style="font-size:44px;margin-top:10px">SUIVI</h3>
+<div class="d" style="font-size:96px;margin-top:18px">39&nbsp;€</div>
+<div class="m" style="font-size:15px">par mois</div>
+<p class="m" style="margin:18px 0 0;font-size:16px">Nous gardons le site en ligne, à jour et sauvegardé.</p>
+<ul style="margin:20px 0 32px;padding:0;list-style:none;font-size:16px;border-bottom:1px solid #2A2A35"><li style="padding:10px 0;border-top:1px solid #2A2A35">Hébergement et nom de domaine</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Mises à jour et sauvegardes</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Petites modifications à la demande</li><li style="padding:10px 0;border-top:1px solid #2A2A35">Inclus dans le Pack Grand Chelem</li></ul>
+<div style="margin-top:auto;padding-left:6px"><a class="btn" href="#contact" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;padding:0 30px;background:transparent;color:#F5F5F5;border:2px solid #F5F5F5;font-weight:700;font-size:16px;text-decoration:none;transform:skewX(-10deg);"><span style="display:inline-block;transform:skewX(10deg)">Ajouter le suivi</span></a></div>
+</div></div><p class="m" style="margin:24px 0 0;font-size:15px">Paiement en ligne des licences, boutique, billetterie&nbsp;: sur devis.</p></div>
+</div>
+</section>
+<section id="methode" style="background:#0A0A0A;border-top:1px solid #2A2A35;padding:clamp(56px,7vw,104px) clamp(20px,4vw,48px)">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px 48px">
+<div class="side e" style="flex:0 0 170px;padding-top:12px"><span style="color:#00B3FF">03</span>&nbsp;&nbsp;Méthode</div>
+<div style="flex:999 1 560px;min-width:0"><h2 class="d rv" style="font-size:clamp(40px,5.6vw,80px);max-width:920px">EN LIGNE EN QUATRE ÉTAPES</h2><div class="rule" style="height:1px;background:#F5F5F5;margin-top:40px"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px"><div class="rv" style="padding:26px 0 8px"><div class="e" style="color:#00B3FF">Étape 01</div><h3 class="d" style="font-size:36px;margin-top:12px">LE BRIEF</h3><p class="m" style="margin:10px 0 0;font-size:16px">20 minutes pour comprendre le club, ses équipes et ce que vos visiteurs cherchent.</p></div><div class="rv" style="padding:26px 0 8px"><div class="e" style="color:#00B3FF">Étape 02</div><h3 class="d" style="font-size:36px;margin-top:12px">LA MAQUETTE</h3><p class="m" style="margin:10px 0 0;font-size:16px">Vous voyez le site à vos couleurs avant qu’il existe. Vous validez, ou nous corrigeons.</p></div><div class="rv" style="padding:26px 0 8px"><div class="e" style="color:#00B3FF">Étape 03</div><h3 class="d" style="font-size:36px;margin-top:12px">LA MISE EN LIGNE</h3><p class="m" style="margin:10px 0 0;font-size:16px">Nous publions le site sur votre nom de domaine. Délai&nbsp;: [X] semaines.</p></div><div class="rv" style="padding:26px 0 8px"><div class="e" style="color:#00B3FF">Étape 04</div><h3 class="d" style="font-size:36px;margin-top:12px">LA FORMATION</h3><p class="m" style="margin:10px 0 0;font-size:16px">Une heure avec vos bénévoles pour publier un résultat ou une actualité.</p></div></div></div>
+</div>
+</section>
+<section id="grand-chelem" style="background:#7B3CFF;padding:clamp(56px,7vw,104px) clamp(20px,4vw,48px)">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 64px">
+<div style="flex:1 1 380px;min-width:0"><div class="e" style="color:#F5F5F5;margin-bottom:16px">Communication + site web</div><h2 class="d rv" style="font-size:clamp(64px,10vw,156px);line-height:.84">PACK GRAND CHELEM</h2></div>
+<div class="rv" style="flex:1 1 380px;min-width:0">
+<p style="margin:0 0 20px;font-size:19px">Le site du club et sa communication, confiés à une seule équipe pour toute la saison. Notre accompagnement le plus complet.</p>
+<ul style="margin:0;padding:0;list-style:none;border-bottom:1px solid #F5F5F580"><li style="padding:12px 0;border-top:1px solid #F5F5F580">Le Pack Signature&nbsp;: 12 visuels, 2 déplacements, 1 Reel et 1 interview par mois</li><li style="padding:12px 0;border-top:1px solid #F5F5F580">Le Site Club, mis en ligne et suivi toute la saison</li><li style="padding:12px 0;border-top:1px solid #F5F5F580">L’image de marque&nbsp;: logo modernisé et charte</li><li style="padding:12px 0;border-top:1px solid #F5F5F580">Le Media Day de début de saison</li></ul>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:28px"><div><span class="d" style="font-size:76px;line-height:1">1&nbsp;190&nbsp;€</span><div style="font-size:15px">par mois, sur la saison</div></div><div style="padding-left:6px"><a class="btn" href="#contact" onClick="{{ pickGC }}" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:54px;padding:0 30px;background:#0A0A0A;color:#F5F5F5;border:2px solid #0A0A0A;font-weight:700;font-size:16px;text-decoration:none;transform:skewX(-10deg);"><span style="display:inline-block;transform:skewX(10deg)">Choisir Grand Chelem</span></a></div></div>
+</div>
+</div>
+</section>
+<section id="faq" style="background:#0A0A0A;border-top:1px solid #2A2A35;padding:clamp(56px,7vw,104px) clamp(20px,4vw,48px)">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px 48px">
+<div class="side e" style="flex:0 0 170px;padding-top:12px"><span style="color:#00B3FF">04</span>&nbsp;&nbsp;Questions</div>
+<div style="flex:999 1 560px;min-width:0"><h2 class="d rv" style="font-size:clamp(40px,5.6vw,80px);max-width:920px">CE QUE LES CLUBS NOUS DEMANDENT</h2><div style="margin-top:36px;border-bottom:1px solid #2A2A35"><details class="rv" style="border-top:1px solid #2A2A35"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;cursor:pointer;list-style:none;font-weight:600;font-size:19px">Qui met le site à jour&nbsp;?<span class="chev" aria-hidden="true" style="flex:none;font-size:30px;line-height:1;color:#00B3FF">+</span></summary><p class="m" style="margin:0 0 24px;max-width:720px">Vos bénévoles, après une formation d’une heure. Avec l’option Suivi ou le Pack Grand Chelem, nous nous en chargeons.</p></details><details class="rv" style="border-top:1px solid #2A2A35"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;cursor:pointer;list-style:none;font-weight:600;font-size:19px">Le site nous appartient-il&nbsp;?<span class="chev" aria-hidden="true" style="flex:none;font-size:30px;line-height:1;color:#00B3FF">+</span></summary><p class="m" style="margin:0 0 24px;max-width:720px">Oui. Le site et le nom de domaine sont au nom du club.</p></details><details class="rv" style="border-top:1px solid #2A2A35"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;cursor:pointer;list-style:none;font-weight:600;font-size:19px">Nous avons déjà un site. Pouvez-vous le reprendre&nbsp;?<span class="chev" aria-hidden="true" style="flex:none;font-size:30px;line-height:1;color:#00B3FF">+</span></summary><p class="m" style="margin:0 0 24px;max-width:720px">Oui. Nous récupérons vos textes et vos photos, et nous repartons d’une base propre à vos couleurs.</p></details><details class="rv" style="border-top:1px solid #2A2A35"><summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;cursor:pointer;list-style:none;font-weight:600;font-size:19px">Peut-on payer les licences en ligne&nbsp;?<span class="chev" aria-hidden="true" style="flex:none;font-size:30px;line-height:1;color:#00B3FF">+</span></summary><p class="m" style="margin:0 0 24px;max-width:720px">C’est possible, sur devis. Le formulaire d’inscription est inclus dans le Site Club, le paiement en ligne est une option.</p></details></div></div>
+</div>
+</section>
+<section id="contact" style="background:#101016;border-top:1px solid #2A2A35;padding:clamp(56px,7vw,104px) clamp(20px,4vw,48px)">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px 48px">
+<div class="side e" style="flex:0 0 170px;padding-top:12px"><span style="color:#00B3FF">05</span>&nbsp;&nbsp;Contact</div>
+<div style="flex:999 1 560px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;gap:40px 72px">
+<div style="flex:1 1 300px;min-width:0">
+<h2 class="d rv" style="font-size:clamp(64px,8.4vw,128px);line-height:.86">ON EN PARLE&nbsp;?</h2>
+<p class="m rv" style="margin:24px 0 28px;max-width:420px">20 minutes au club ou en visio. Nous venons avec l’affiche de votre prochain match, à vos couleurs.</p>
+<div class="rv" style="display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:1px solid #2A2A35"><span style="font-weight:600">[Prénom Nom] et [Prénom Nom]</span><span class="m">[téléphone] · [e-mail]</span><span class="m">[compte Instagram]</span></div>
+</div>
+<div class="rv" style="flex:1.3 1 360px;min-width:0">
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Votre nom<input required="" name="nom" autocomplete="name" style="min-height:52px;box-sizing:border-box;padding:0 16px;border-radius:4px;border:1px solid #2A2A35;background:#0A0A0A;color:#F5F5F5;font:inherit;font-weight:400"></label>
+<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Votre club<input required="" name="club" autocomplete="organization" style="min-height:52px;box-sizing:border-box;padding:0 16px;border-radius:4px;border:1px solid #2A2A35;background:#0A0A0A;color:#F5F5F5;font:inherit;font-weight:400"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">E-mail<input required="" type="email" name="email" autocomplete="email" style="min-height:52px;box-sizing:border-box;padding:0 16px;border-radius:4px;border:1px solid #2A2A35;background:#0A0A0A;color:#F5F5F5;font:inherit;font-weight:400"></label>
+<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Sport<input name="sport" style="min-height:52px;box-sizing:border-box;padding:0 16px;border-radius:4px;border:1px solid #2A2A35;background:#0A0A0A;color:#F5F5F5;font:inherit;font-weight:400"></label>
+</div>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Formule qui vous intéresse
+<select name="formule" value="{{ pack }}" onChange="{{ onPack }}" style="min-height:52px;box-sizing:border-box;padding:0 16px;border-radius:4px;border:1px solid #2A2A35;background:#0A0A0A;color:#F5F5F5;font:inherit;font-weight:400"><option value="">Je ne sais pas encore</option><option value="Kit Club">Communication : Kit Club, 490 € une fois</option><option value="Pack Essentiel">Communication : Pack Essentiel, 249 € par mois</option><option value="Pack Terrain">Communication : Pack Terrain, 549 € par mois</option><option value="Pack Signature">Communication : Pack Signature, 990 € par mois</option><option value="Site Express">Site web : Site Express, 690 € une fois</option><option value="Site Club">Site web : Site Club, 1 490 € une fois</option><option value="Pack Grand Chelem">Pack Grand Chelem, 1 190 € par mois</option><option value="À la carte">Prestations à la carte</option></select></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Votre message
+<textarea name="message" rows="4" value="{{ message }}" onChange="{{ onMessage }}" style="min-height:52px;box-sizing:border-box;padding:0 16px;border-radius:4px;border:1px solid #2A2A35;background:#0A0A0A;color:#F5F5F5;font:inherit;font-weight:400;padding:14px 16px;resize:vertical"></textarea></label>
+<div style="padding-left:6px"><button class="btn" type="submit" style="min-height:54px;padding:0 30px;border:2px solid #00B3FF;background:#00B3FF;color:#0A0A0A;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transform:skewX(-10deg)"><span style="display:inline-block;transform:skewX(10deg)">Envoyer ma demande</span></button></div>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="status" style="display:flex;flex-direction:column;gap:12px">
+<div class="d" style="font-size:64px;color:#00B3FF">C’EST NOTÉ.</div>
+<p style="margin:0">Nous revenons vers vous rapidement pour fixer un rendez-vous au club.</p>
+<p class="m" style="margin:0;font-size:15px">Maquette&nbsp;: l’envoi réel sera branché à la mise en ligne.</p>
+<button type="button" onClick="{{ reset }}" style="align-self:flex-start;min-height:48px;padding:0 20px;border:2px solid #F5F5F5;background:none;color:#F5F5F5;font:inherit;font-weight:700;cursor:pointer">Modifier ma demande</button>
+</div>
+</sc-if>
+</div>
+</div></div>
+</div>
+</section>
+
+<footer style="padding:36px clamp(20px,4vw,48px);border-top:1px solid #2A2A35">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+<div style="display:flex;align-items:center;gap:16px"><img src="./assets/3883a4e042907f14ea61444e4e9b1ce4.jpg" alt="Logo La Team Comm" style="width:64px;height:64px;border-radius:8px;object-fit:cover"><div><div class="d" style="font-size:26px;line-height:1">LA TEAM COMM</div><div class="m" style="font-size:14px;margin-top:4px">L’agence créative au service du sport</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px"><a href="Main.dc.html" style="color:#F5F5F5;padding:12px 0">Accueil</a><a href="Communication.dc.html" style="color:#F5F5F5;padding:12px 0">Communication</a><a href="SiteWeb.dc.html" style="color:#F5F5F5;padding:12px 0">Site web</a><a href="#contact" style="color:#F5F5F5;padding:12px 0">Contact</a><a href="#top" style="color:#F5F5F5;padding:12px 0">[Mentions légales]</a></div>
+<div class="m" style="font-size:14px">© 2026 La Team Comm</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5750}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { slide: 0, mode: 'team', picked: {}, pack: '', message: '', sent: false };
+this.auto = true;
+this.catalog = [
+{ id: 'affiche', label: 'Affiche de rencontre personnalisée', price: 45 },
+{ id: 'photo', label: 'Reportage photo d’une rencontre', price: 220 },
+{ id: 'reel', label: 'Reel vidéo monté', price: 350 },
+{ id: 'itw', label: 'Interview courte filmée', price: 190 },
+{ id: 'media', label: 'Media Day de début de saison', price: 550 },
+{ id: 'sponsor', label: 'Dossier de sponsoring', price: 350 },
+{ id: 'marque', label: 'Image de marque complète', price: 890 },
+{ id: 'event', label: 'Pack tournoi ou gala', price: 390 }
+];
+}
+componentDidMount() {
+if (!this.auto) return;
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+this.timer = setInterval(() => this.setState((s) => ({ slide: (s.slide + 1) % 3 })), 3600);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+}
+euro(n) {
+return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+}
+renderVals() {
+const st = this.state;
+const on = '#00B3FF';
+const off = '#2A2A35';
+const chosen = this.catalog.filter((c) => st.picked[c.id]);
+const total = chosen.reduce((sum, c) => sum + c.price, 0);
+const items = this.catalog.map((c) => {
+const sel = !!st.picked[c.id];
+return {
+label: c.label, price: this.euro(c.price), on: sel,
+border: sel ? on : off, bg: sel ? '#0E2A3A' : 'transparent',
+mark: sel ? on : '#A3A3B2', fill: sel ? on : 'transparent',
+toggle: () => this.setState((s) => ({ picked: Object.assign({}, s.picked, { [c.id]: !s.picked[c.id] }) }))
+};
+});
+const pick = (name) => () => this.setState({ pack: name, sent: false });
+return {
+isS0: st.slide === 0, isS1: st.slide === 1, isS2: st.slide === 2,
+d0: st.slide === 0 ? on : off, d1: st.slide === 1 ? on : off, d2: st.slide === 2 ? on : off,
+go0: () => this.setState({ slide: 0 }), go1: () => this.setState({ slide: 1 }), go2: () => this.setState({ slide: 2 }),
+isTeam: st.mode === 'team', isAuto: st.mode === 'auto',
+teamBg: st.mode === 'team' ? '#F5F5F5' : 'transparent', teamFg: st.mode === 'team' ? '#0A0A0A' : '#F5F5F5',
+autoBg: st.mode === 'auto' ? '#F5F5F5' : 'transparent', autoFg: st.mode === 'auto' ? '#0A0A0A' : '#F5F5F5',
+setTeam: () => this.setState({ mode: 'team' }), setAuto: () => this.setState({ mode: 'auto' }),
+pickEss: pick('Pack Essentiel'), pickTer: pick('Pack Terrain'), pickSig: pick('Pack Signature'), pickKit: pick('Kit Club'),
+pickExp: pick('Site Express'), pickClub: pick('Site Club'), pickGC: pick('Pack Grand Chelem'),
+items: items,
+totalLabel: this.euro(total),
+countLabel: chosen.length === 0 ? 'Aucune prestation cochée pour l’instant' : (chosen.length === 1 ? '1 prestation cochée' : chosen.length + ' prestations cochées'),
+askQuote: () => this.setState({
+pack: 'À la carte', sent: false,
+message: chosen.length ? 'Bonjour, nous sommes intéressés par : ' + chosen.map((c) => c.label).join(', ') + '. Total indicatif : ' + this.euro(total) + '.' : st.message
+}),
+pack: st.pack, message: st.message,
+onPack: (e) => this.setState({ pack: e.target.value }),
+onMessage: (e) => this.setState({ message: e.target.value }),
+submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+reset: () => this.setState({ sent: false }),
+sent: st.sent, notSent: !st.sent
+};
+}
+}
+</script>
+</body>
+</html>

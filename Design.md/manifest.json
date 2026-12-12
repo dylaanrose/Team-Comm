@@ -1,0 +1,68 @@
+{
+  "manifestVersion": 3,
+  "name": "La Team Comm",
+  "namespace": "LaTeamComm",
+  "files": [
+    "assets/Logos/README.md",
+    "assets/References/README.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "logo-carre-fond-sombre.jpg",
+        "logo-large-fond-sombre.webp"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/logo-carre-fond-sombre.jpg",
+          "id": "17ccea7a49ebd5c3679d6a548d60992e"
+        },
+        {
+          "path": "assets/Logos/logo-large-fond-sombre.webp",
+          "id": "5e21ea449016920547a15835f3c9188c"
+        }
+      ]
+    },
+    {
+      "name": "References",
+      "tile": "l",
+      "order": [
+        "planche-design-system.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/References/planche-design-system.jpg",
+          "id": "dd76da3db55b9c4d61973c890feb7adc"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/logo-carre-fond-sombre.jpg": {
+        "store": "blob",
+        "id": "17ccea7a49ebd5c3679d6a548d60992e",
+        "bytes": 173078,
+        "type": "image/jpeg"
+      },
+      "assets/Logos/logo-large-fond-sombre.webp": {
+        "store": "blob",
+        "id": "5e21ea449016920547a15835f3c9188c",
+        "bytes": 934952,
+        "type": "image/webp"
+      },
+      "assets/References/planche-design-system.jpg": {
+        "store": "blob",
+        "id": "dd76da3db55b9c4d61973c890feb7adc",
+        "bytes": 349499,
+        "type": "image/jpeg"
+      }
+    },
+    "blobBytesUsed": 1457529
+  }
+}

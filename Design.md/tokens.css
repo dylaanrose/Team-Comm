@@ -1,0 +1,90 @@
+/* La Team Comm — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --violet: #7b3cff; /* Violet primaire de la planche. Départ du dégradé identitaire, aplats, accents. Sur fond sombre : titres de 24 px et plus et éléments graphiques seulement (3,7:1). Sur fond clair : tout texte (4,9:1). */
+  --bleu: #00b3ff; /* Bleu électrique secondaire de la planche. Arrivée du dégradé, chiffres, liens et accents sur ground sombre (8,3:1). Pas de texte en bleu sur fond clair (2,2:1). */
+  --noir: #0a0a0a; /* Noir profond de la planche. Fond principal de la marque et texte sur fond clair. */
+  --blanc: #f5f5f5; /* Blanc de la planche. Logotype, titres et texte sur noir ; fond des supports clairs. */
+  --rec: #f70504; /* Rouge du point REC, relevé sur le logo. Réservé au marqueur ● REC : jamais en aplat ni en texte courant. */
+  --ground: var(--noir); /* Fond de page ou de slide. */
+  --surface: #15151c; /* Cartes et encadrés posés sur ground. Valeur proposée, absente de la planche. */
+  --ink: var(--blanc); /* Texte principal sur ground et surface. */
+  --muted: #a3a3b2; /* Texte secondaire et légendes sur ground et surface (au moins 6:1). Valeur proposée, absente de la planche. */
+  --line: #2a2a35; /* Filets et bordures de cartes. Valeur proposée, absente de la planche. */
+}
+[data-theme="light"] {
+  --ground: var(--blanc);
+  --surface: #ffffff;
+  --ink: var(--noir);
+  --muted: #5a5a66;
+  --line: #dcdce3;
+}
+:root {
+  --space-4: 4px; /* Écart entre une icône et son libellé. */
+  --space-8: 8px; /* Écart entre éléments d'un même groupe. */
+  --space-16: 16px; /* Marge intérieure des cartes compactes. */
+  --space-24: 24px; /* Marge intérieure des cartes et gouttière de grille. */
+  --space-40: 40px; /* Séparation entre blocs ; pas des slashes. */
+  --space-64: 64px; /* Marges de page et zone de protection minimale autour du logo. */
+  --radius-sm: 6px; /* Étiquettes et pastilles. */
+  --radius-md: 12px; /* Cartes, vignettes, pictogrammes de l'univers. */
+  --radius-lg: 20px; /* Grands encadrés et angles du cadre viseur. */
+  --degrade-identitaire: linear-gradient(90deg, #7b3cff, #00b3ff); /* Du violet vers le bleu, de gauche à droite. Pour les éléments d'accent : soulignement, slashes, parallélogramme. Jamais derrière un paragraphe. */
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+  --text-display-xl: 400 96px/0.95 var(--font-display); /* Titres d'affiche et de couverture. */
+  --text-display-lg: 400 64px/1 var(--font-display); /* Titres de section, scores, chiffres. */
+  --text-display-md: 400 40px/1.05 var(--font-display); /* Sous-titres et intitulés de cartes. */
+  --text-label: 600 12px/16px var(--font-sans); /* Signature et étiquettes, en capitales espacées. */
+  --text-body: 400 16px/24px var(--font-sans); /* Texte courant et informations. */
+  --text-body-strong: 600 16px/24px var(--font-sans); /* Mise en avant dans le texte courant. */
+  --text-caption: 400 13px/18px var(--font-sans); /* Légendes. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

@@ -1,0 +1,234 @@
+// Tous les textes et prix du site. Les valeurs entre crochets sont à compléter par l'agence.
+
+export const nav = [
+  { label: "Communication", href: "/communication" },
+  { label: "Site web", href: "/site-web" },
+  { label: "Grand Chelem", href: "#grand-chelem" },
+  { label: "Contact", href: "#contact" },
+];
+
+export const contact = {
+  names: "[Prénom Nom] et [Prénom Nom]",
+  direct: "[téléphone] · [e-mail]",
+  social: "[compte Instagram]",
+};
+
+export type PackName =
+  | "Kit Club"
+  | "Pack Essentiel"
+  | "Pack Terrain"
+  | "Pack Signature"
+  | "Site Express"
+  | "Site Club"
+  | "Pack Grand Chelem";
+
+/** `monthly` : formule payée au mois, donc concernée par la durée d'engagement. */
+export const packOptions: { value: PackName; label: string; monthly?: boolean }[] = [
+  { value: "Kit Club", label: "Communication : Kit Club, 390 € une fois" },
+  { value: "Pack Essentiel", label: "Communication : Pack Essentiel, 290 € par mois", monthly: true },
+  { value: "Pack Terrain", label: "Communication : Pack Terrain, 490 € par mois", monthly: true },
+  { value: "Pack Signature", label: "Communication : Pack Signature, 690 € par mois", monthly: true },
+  { value: "Site Express", label: "Site web : Site Express, 490 € une fois" },
+  { value: "Site Club", label: "Site web : Site Club, 890 € une fois" },
+  { value: "Pack Grand Chelem", label: "Pack Grand Chelem : pack communication + site à −20 %", monthly: true },
+];
+
+export type Photo = { src: string; alt: string };
+
+export const photos = {
+  terrain: { src: "/media/terrain.jpg", alt: "Terrain de football amateur vide, de nuit, sous les projecteurs" },
+  film: { src: "/media/film.jpg", alt: "Un vidéaste accroupi au bord de la touche filme une rencontre de nuit" },
+  hero: { src: "/media/hero.jpg", alt: "Un vidéaste filme un match de village depuis la main courante" },
+  joueur: { src: "/media/joueur.jpg", alt: "Portrait d’un joueur en maillot violet, bras croisés sous la pluie" },
+  victoire: { src: "/media/victoire.jpg", alt: "Des joueurs en violet fêtent un but sous les projecteurs" },
+  coach: { src: "/media/coach.jpg", alt: "Une entraîneuse répond au micro au bord du terrain" },
+  benevole: { src: "/media/benevole.jpg", alt: "Un bénévole devant un ordinateur au club-house, tard le soir" },
+  panneaux: { src: "/media/panneaux.jpg", alt: "Des panneaux de partenaires, vierges, le long de la main courante" },
+  tacle: { src: "/media/tacle.jpg", alt: "Tacle glissé sur une pelouse détrempée" },
+  handball: { src: "/media/handball.jpg", alt: "Tir en suspension d’une handballeuse au-dessus de la défense" },
+  rugby: { src: "/media/rugby.jpg", alt: "Mêlée de rugby, de la vapeur monte des maillots" },
+  mediaday: { src: "/media/mediaday.jpg", alt: "Séance photo et vidéo d’un joueur dans un gymnase sombre" },
+  telephone: { src: "/media/telephone-site.jpg", alt: "Le site d’un club fictif sur un téléphone, au bord du terrain" },
+} satisfies Record<string, Photo>;
+
+export type Row = { title: string; text: string; photo?: Photo };
+
+export const constat: Row[] = [
+  {
+    title: "Des bénévoles déjà pris",
+    text: "Le secrétaire, l’entraîneur, le parent de joueur : personne n’a deux heures par semaine pour préparer des visuels ou mettre un site à jour.",
+    photo: photos.benevole,
+  },
+  {
+    title: "Des réseaux irréguliers",
+    text: "Trois publications à la rentrée, plus rien en novembre. Le club vit, mais personne ne le voit.",
+    photo: photos.terrain,
+  },
+  {
+    title: "Des partenaires invisibles",
+    text: "Vos sponsors financent la saison. Ils attendent d’être vus ailleurs que sur un panneau au bord du terrain.",
+    photo: photos.panneaux,
+  },
+];
+
+export const metiers: Row[] = [
+  {
+    title: "Image de marque",
+    text: "Logo, couleurs, typographies : une identité qu’on reconnaît au premier regard.",
+    photo: photos.mediaday,
+  },
+  {
+    title: "Affiches des rencontres",
+    text: "L’annonce du match, la composition, le résultat. Chaque week-end, à vos couleurs.",
+    photo: photos.joueur,
+  },
+  {
+    title: "Photos des rencontres",
+    text: "Un reportage au bord du terrain, retouché et livré sous 48 à 72 heures.",
+    photo: photos.tacle,
+  },
+  {
+    title: "Vidéos et interviews",
+    text: "Reels dynamiques et parole aux joueurs, aux coachs, aux bénévoles. Format vertical.",
+    photo: photos.hero,
+  },
+];
+
+export const contenuSite: Row[] = [
+  { title: "Équipes et encadrement", text: "Chaque équipe a sa page : effectif, entraîneurs, créneaux d’entraînement.", photo: photos.victoire },
+  { title: "Calendrier et résultats", text: "Le prochain match et les scores du week-end, mis à jour en deux minutes.", photo: photos.rugby },
+  { title: "Actualités", text: "Les temps forts du club, repris de vos réseaux pour ne rien écrire deux fois.", photo: photos.handball },
+  { title: "Partenaires", text: "Une page dédiée à vos sponsors, avec leur logo et un lien vers leur site.", photo: photos.panneaux },
+  { title: "Inscriptions et contact", text: "Un formulaire en ligne pour les nouvelles licences et les demandes d’essai.", photo: photos.benevole },
+  { title: "Adapté au téléphone", text: "La majorité de vos visiteurs arrivent depuis leur mobile : le site est pensé pour eux d’abord.", photo: photos.telephone },
+];
+
+export const offres = [
+  {
+    key: "A",
+    title: "Communication",
+    text: "Affiches, résultats, Reels. Quatre packs, du kit autonome à l’équipe dédiée, jusqu’à −15 % sur la saison.",
+    price: "Dès 290 € / mois",
+    href: "/communication",
+    photo: photos.tacle,
+  },
+  {
+    key: "B",
+    title: "Site web",
+    text: "Un site à vos couleurs : équipes, calendrier, partenaires, inscriptions.",
+    price: "Dès 490 €",
+    href: "/site-web",
+    photo: photos.telephone,
+  },
+  {
+    key: "C",
+    title: "Grand Chelem",
+    text: "Un pack communication et un site réunis, avec 20 % de remise sur le site.",
+    price: "Site −20 %",
+    href: "#grand-chelem",
+    photo: photos.victoire,
+  },
+];
+
+export type Pack = {
+  name: string;
+  pick?: PackName;
+  tag: string;
+  price: number;
+  unit: string;
+  text: string;
+  items: string[];
+  cta: string;
+  featured?: boolean;
+};
+
+export const packsCommunication: Pack[] = [
+  {
+    name: "Pack Essentiel", pick: "Pack Essentiel", tag: "Visuels et identité", price: 290, unit: "par mois",
+    text: "Pour les clubs qui veulent une communication régulière.",
+    items: ["4 affiches de rencontres", "4 visuels de résultats", "Modèles aux couleurs du club", "Programmation Instagram et Facebook", "Mise en avant de vos sponsors", "Planning éditorial simplifié", "Création de l’identité visuelle du club"],
+    cta: "Choisir Essentiel",
+  },
+  {
+    name: "Pack Terrain", pick: "Pack Terrain", tag: "2 Reels par mois", price: 490, unit: "par mois",
+    text: "Pour développer la présence et l’image du club.",
+    items: ["Tout le Pack Essentiel", "2 Reels par mois", "Interview de match, challenge ou trend"],
+    cta: "Choisir Terrain", featured: true,
+  },
+  {
+    name: "Pack Signature", pick: "Pack Signature", tag: "4 Reels par mois", price: 690, unit: "par mois",
+    text: "L’expérience média complète pour un club ambitieux.",
+    items: ["Tout le Pack Terrain", "2 Reels de plus, soit 4 par mois", "Interview de match, challenge ou trend"],
+    cta: "Choisir Signature",
+  },
+];
+
+export const kitClub = {
+  price: 390,
+  unit: "une fois, puis 190 € par saison pour la mise à jour",
+  text: "Nous créons vos modèles, nous formons vos bénévoles, vous publiez quand vous voulez.",
+  items: [
+    "Modèles Canva à l’image du club",
+    "Affiche, composition, résultat, recrutement, homme du match",
+    "Un guide de publication d’une page",
+    "Une formation de 2 h pour vos bénévoles",
+    "Création de l’identité visuelle du club",
+  ],
+};
+
+export const packsSite: Pack[] = [
+  {
+    name: "Site Express", pick: "Site Express", tag: "Une page", price: 490, unit: "une fois",
+    text: "L’essentiel du club sur une seule page, pour exister en ligne.",
+    items: ["Une page complète à vos couleurs", "Présentation, équipes, contact", "Partenaires et liens vers vos réseaux", "Adapté au téléphone", "Mise en ligne sur votre nom de domaine"],
+    cta: "Choisir Site Express",
+  },
+  {
+    name: "Site Club", pick: "Site Club", tag: "Site complet", price: 890, unit: "une fois",
+    text: "Le site complet du club, que vos bénévoles font vivre.",
+    items: ["Jusqu’à 8 pages à vos couleurs", "Calendrier et résultats", "Actualités et galerie photo", "Page partenaires", "Formulaire d’inscription en ligne", "Formation de 1 h pour vos bénévoles"],
+    cta: "Choisir Site Club", featured: true,
+  },
+  {
+    name: "Suivi", tag: "En option", price: 39, unit: "par mois",
+    text: "Nous gardons le site en ligne, à jour et sauvegardé.",
+    items: ["Hébergement et nom de domaine", "Mises à jour et sauvegardes", "Petites modifications à la demande"],
+    cta: "Ajouter le suivi",
+  },
+];
+
+/** Pack Grand Chelem : le pack communication au tarif normal, le site remisé. */
+export const grandChelem = {
+  siteOff: 20,
+  comm: packsCommunication,
+  sites: packsSite.filter((p) => p.unit === "une fois"),
+};
+
+export const etapesAccueil = [
+  { title: "La rencontre", text: "20 minutes au club, un soir d’entraînement. Nous venons avec l’affiche de votre prochain match." },
+  { title: "Le kit", text: "Vos modèles aux couleurs du club, prêts en deux semaines." },
+  { title: "Le mois pilote", text: "Un mois pour juger sur pièces, sans engagement." },
+  { title: "La saison", text: "Nous publions chaque semaine, jusqu’au dernier match." },
+];
+
+export const etapesSite = [
+  { title: "Le brief", text: "20 minutes pour comprendre le club, ses équipes et ce que vos visiteurs cherchent." },
+  { title: "La maquette", text: "Vous voyez le site à vos couleurs avant qu’il existe. Vous validez, ou nous corrigeons." },
+  { title: "La mise en ligne", text: "Nous publions le site sur votre nom de domaine. Délai : [X] semaines." },
+  { title: "La formation", text: "Une heure avec vos bénévoles pour publier un résultat ou une actualité." },
+];
+
+export const faqAccueil = [
+  { q: "Nous n’avons pas le budget. Comment faire ?", a: "Trois partenaires à 1 000 € couvrent le Pack Essentiel sur la saison, et nous vous aidons à les convaincre. Sinon, le Kit Club à 390 € vous rend autonomes." },
+  { q: "Un bénévole s’en occupe déjà. Que devient-il ?", a: "Il garde la main. Le Kit Club lui rend ses soirées, un pack Team Comm le libère pour le terrain." },
+  { q: "Sommes-nous engagés sur la durée ?", a: "Vous choisissez : au mois, à la demi-saison (−5 %) ou à la saison complète (−15 %). Vous pouvez commencer par un mois pour juger sur pièces." },
+  { q: "Et les photos des enfants ?", a: "Nous fournissons le modèle d’autorisation de droit à l’image et nous ne publions que les licenciés autorisés." },
+  { q: "Jusqu’où vous déplacez-vous ?", a: "Nous couvrons [VOTRE ZONE]. Au-delà, le Pack Essentiel, le Kit Club et les sites web se font à distance." },
+];
+
+export const faqSite = [
+  { q: "Qui met le site à jour ?", a: "Vos bénévoles, après une formation d’une heure. Avec l’option Suivi, nous nous en chargeons." },
+  { q: "Le site nous appartient-il ?", a: "Oui. Le site et le nom de domaine sont au nom du club." },
+  { q: "Nous avons déjà un site. Pouvez-vous le reprendre ?", a: "Oui. Nous récupérons vos textes et vos photos, et nous repartons d’une base propre à vos couleurs." },
+  { q: "Peut-on payer les licences en ligne ?", a: "C’est possible, sur devis. Le formulaire d’inscription est inclus dans le Site Club, le paiement en ligne est une option." },
+];

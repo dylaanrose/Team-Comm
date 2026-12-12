@@ -1,0 +1,38 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 6000,
+      "title": "Accueil",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Communication.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 5700,
+      "title": "Communication",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SiteWeb.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 5750,
+      "title": "Site web",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "launch": {
+    "view": "focused",
+    "file": "Main.dc.html"
+  }
+}

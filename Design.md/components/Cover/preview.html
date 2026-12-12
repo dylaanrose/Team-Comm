@@ -1,0 +1,46 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--ground); }
+  .cover { position: relative; width: 960px; height: 320px; overflow: hidden; background: var(--ground); }
+  .cover svg { position: absolute; inset: 0; }
+  .violet { fill: var(--violet); }
+  .bleu { fill: var(--bleu); }
+  .ink { fill: var(--ink); }
+  .rec { fill: var(--rec); }
+  .block { rx: var(--radius-md); }
+  .text { position: absolute; left: var(--space-40); bottom: var(--space-40); width: 420px; }
+  .name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 104px; line-height: .95; color: var(--ink); }
+  .tagline { margin: var(--space-16) 0 0; font-family: var(--font-sans); font-size: 14px; line-height: 20px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <!--
+    blocks: violet 176x256 slab (bleeds off the top), bleu 288x112 band (bleeds off the right edge), ink 72x72 square, rec 16px disc (state colour, kept small)
+    arrangement: one tall slab with satellites, staggered, all right of x = 480
+    pattern: stripes row. The brand's own "///" slashes, loud poster type: four slanted bars, two violet, two bleu, echoing the violet-to-bleu gradient order
+    scales: pitch space-40, gaps space-16, corners radius-md, margins space-40
+  -->
+  <svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+    <rect class="violet block" x="496" y="-16" width="176" height="256"/>
+    <rect class="bleu block" x="688" y="40" width="288" height="112"/>
+    <rect class="ink block" x="688" y="168" width="72" height="72"/>
+    <polygon class="violet" points="800,168 820,168 796,240 776,240"/>
+    <polygon class="violet" points="840,168 860,168 836,240 816,240"/>
+    <polygon class="bleu" points="880,168 900,168 876,240 856,240"/>
+    <polygon class="bleu" points="920,168 940,168 916,240 896,240"/>
+    <circle class="rec" cx="696" cy="272" r="8"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">La Team<br>Comm</h1>
+    <p class="tagline">L'agence créative au service du sport</p>
+  </div>
+</div>
+</body>
+</html>
