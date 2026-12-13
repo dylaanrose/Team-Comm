@@ -22,6 +22,9 @@ function Timecode() {
   return <span aria-hidden="true" className="hidden min-[73.75rem]:block"><span className="rec text-muted tabular-nums"><span ref={ref}>00:00:00:00</span></span></span>;
 }
 
+/** Sur /rejoindre, les ancres des pages clubs (#contact, #grand-chelem) renvoient vers l'accueil. */
+export const anchor = (path: string, href: string) => (href.startsWith("#") && path === "/rejoindre" ? `/${href}` : href);
+
 export function Header() {
   const path = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
@@ -35,6 +38,7 @@ export function Header() {
   useEffect(() => menu.current?.close(), [path]);
   const lit = hover ?? nav.find((n) => n.href === path)?.href;
   const close = () => menu.current?.close();
+  const team = path === "/rejoindre";
 
   return (
     <header onFocus={() => setHidden(false)}
@@ -47,15 +51,16 @@ export function Header() {
         <Timecode />
         <nav aria-label="Navigation principale" className="hidden gap-8 text-[15px] font-semibold md:flex" onPointerLeave={() => setHover(null)}>
           {nav.map((n) => {
+            const href = anchor(path, n.href);
             const props = {
               className: "relative py-2.5", onPointerEnter: () => setHover(n.href), "aria-current": n.href === path ? ("page" as const) : undefined,
               children: <>{n.label}{lit === n.href && <motion.span layoutId="nav" className="absolute inset-x-0 bottom-1 h-0.5 bg-(image:--degrade)" transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }} />}</>,
             };
-            return n.href.startsWith("#") ? <a key={n.href} href={n.href} {...props} /> : <Link key={n.href} href={n.href} {...props} />;
+            return href.startsWith("#") ? <a key={n.href} href={href} {...props} /> : <Link key={n.href} href={href} {...props} />;
           })}
         </nav>
         <div className="flex items-center gap-2">
-          <SkewLink href="#contact" small>Parler de mon club</SkewLink>
+          <SkewLink href={team ? "#candidature" : "#contact"} small>{team ? "Postuler" : "Parler de mon club"}</SkewLink>
           <button type="button" className="flex size-11 cursor-pointer flex-col items-center justify-center gap-1.5 md:hidden" aria-label="Ouvrir le menu" onClick={() => menu.current?.showModal()}>
             <i className="h-0.5 w-6 -skew-x-[20deg] bg-blanc" /><i className="h-0.5 w-6 -skew-x-[20deg] bg-blanc" />
           </button>
@@ -67,9 +72,9 @@ export function Header() {
           <button type="button" className="flex size-11 cursor-pointer items-center justify-center text-4xl leading-none" aria-label="Fermer le menu" onClick={close}>×</button></div>
         <nav aria-label="Navigation mobile" className="d flex flex-col text-[clamp(52px,16vw,84px)]">
           <Link href="/" onClick={close} className="border-t border-line py-3.5">Accueil</Link>
-          {nav.map((n) => n.href.startsWith("#")
-            ? <a key={n.href} href={n.href} onClick={close} className="border-t border-line py-3.5">{n.label}</a>
-            : <Link key={n.href} href={n.href} onClick={close} className="border-t border-line py-3.5">{n.label}</Link>)}
+          {nav.map((n) => { const href = anchor(path, n.href); return href.startsWith("#")
+            ? <a key={n.href} href={href} onClick={close} className="border-t border-line py-3.5">{n.label}</a>
+            : <Link key={n.href} href={href} onClick={close} className="border-t border-line py-3.5">{n.label}</Link>; })}
         </nav>
         <p className="e pb-4">L’agence créative au service du sport</p>
       </dialog>

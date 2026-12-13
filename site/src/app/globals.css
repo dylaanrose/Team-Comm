@@ -330,6 +330,22 @@ summary span:first-child { transition: translate 0.4s var(--ease-expo); }
 .field :is(input, select, textarea):focus { outline: none; border-color: var(--color-bleu); box-shadow: 0 0 0 2px var(--color-bleu); }
 .field [aria-invalid="true"] { border-color: #ff8a80; }
 .field-error { color: #ff8a80; font-weight: 400; }
+.field ::placeholder { color: var(--color-muted); }
+.chip {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px;
+  border: 1px solid #6d6d7c; border-radius: 4px; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.chip input { width: 18px; height: 18px; accent-color: var(--color-bleu); cursor: pointer; }
+.chip:has(:checked) { border-color: var(--color-bleu); background: color-mix(in oklab, var(--color-bleu) 14%, transparent); }
+.chip:has([aria-invalid="true"]) { border-color: #ff8a80; }
+.chip:has(:focus-visible) { outline: 3px solid var(--color-bleu); outline-offset: 3px; }
+.chip input:focus-visible { outline: none; }
+
+/* ---------- Accréditation (page Rejoindre) ---------- */
+.badge { transform-origin: 50% 0; rotate: -3deg; animation: badge-swing 1.8s var(--ease-expo) 0.4s backwards; transition: rotate 0.6s var(--ease-expo); }
+@keyframes badge-swing { from { rotate: 9deg; } }
+@media (hover: hover) { .badge:hover { rotate: 0deg; } }
 
 /* ---------- Cadre de mise au point (survol) ---------- */
 .focus-frame { position: fixed; inset: 0 auto auto 0; z-index: var(--z-focus); pointer-events: none; opacity: 0; transition: opacity 0.2s; }

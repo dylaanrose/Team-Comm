@@ -5,6 +5,7 @@ export const nav = [
   { label: "Site web", href: "/site-web" },
   { label: "Grand Chelem", href: "#grand-chelem" },
   { label: "Contact", href: "#contact" },
+  { label: "Rejoindre", href: "/rejoindre" },
 ];
 
 export const contact = {
@@ -231,4 +232,42 @@ export const faqSite = [
   { q: "Le site nous appartient-il ?", a: "Oui. Le site et le nom de domaine sont au nom du club." },
   { q: "Nous avons déjà un site. Pouvez-vous le reprendre ?", a: "Oui. Nous récupérons vos textes et vos photos, et nous repartons d’une base propre à vos couleurs." },
   { q: "Peut-on payer les licences en ligne ?", a: "C’est possible, sur devis. Le formulaire d’inscription est inclus dans le Site Club, le paiement en ligne est une option." },
+];
+
+/* ---------- Page « Rejoins la team » (créateurs, tutoiement) ---------- */
+
+export const delaiReponse = "[X] jours";
+
+export const rowsTeam: Row[] = [
+  { title: "Des missions payées", text: "Tu fais déjà le travail, souvent gratuitement. Avec la team, chaque mission est rémunérée.", photo: photos.victoire },
+  { title: "Des clubs qu’on t’apporte", text: "On signe les clubs, on t’envoie sur ceux de ton secteur. Tu te concentres sur le terrain, pas sur la prospection.", photo: photos.panneaux },
+  { title: "Une méthode et des modèles", text: "Charte, modèles d’affiches, méthode de tournage, relecture avant publication : tu progresses à chaque mission.", photo: photos.mediaday },
+  { title: "Un nom qui ouvre des portes", text: "Tu n’arrives plus seul au club : tu arrives avec une agence, des références et des tarifs clairs.", photo: photos.coach },
+];
+
+export const etapesTeam = [
+  { title: "La candidature", text: "Le formulaire en bas de page, avec des liens vers ce que tu as déjà publié." },
+  { title: "L’échange et le test", text: "20 minutes au téléphone, puis un Reel à monter en 48 h à partir de rushes qu’on t’envoie." },
+  { title: "La formation", text: "Gratuite et obligatoire : la charte, la méthode, les modèles, la relation avec les clubs." },
+  { title: "La première mission", text: "En binôme avec quelqu’un de la team. Ensuite, tu prends tes missions en autonomie." },
+];
+
+export const gainsTeam = [
+  { key: "Tu réalises", title: "Une part de chaque mission", text: "On t’envoie sur un club qui a signé. Pour chaque mission que tu réalises, tu touches ta part." },
+  { key: "Tu apportes", title: "Une commission par club signé", text: "Tu nous présentes un club et il signe : tu touches une commission sur son contrat, même si c’est un autre créateur qui le suit." },
+];
+
+export const profilTeam = {
+  regarde: ["Ton travail déjà publié", "Ta régularité, semaine après semaine", "Ta connaissance du sport amateur", "Ta fiabilité : délais, ponctualité au match"],
+  attend: ["18 ans ou plus", "Statut de micro-entrepreneur, ou prêt à le créer", "La charte de la team appliquée à chaque publication", "De la discrétion sur la vie des clubs"],
+};
+
+export const faqTeam = [
+  { q: "Je dois arrêter de faire le contenu de mon club\u00a0?", a: "Non. Tu continues. Et si ton club veut passer à la vitesse supérieure, il peut devenir client : c’est toi qui le suis, et tu touches ta part." },
+  { q: "Il faut un statut pour être payé\u00a0?", a: "Oui, le statut de micro-entrepreneur : il se crée gratuitement en ligne, en quelques jours. On t’explique tout pendant la formation." },
+  { q: "Il faut du matériel professionnel\u00a0?", a: "Non. Un téléphone récent et un micro-cravate suffisent pour commencer. On regarde ce que tu fais, pas ce avec quoi tu le fais." },
+  { q: "Combien je peux gagner\u00a0?", a: "Ça dépend du nombre de missions que tu prends et des clubs que tu apportes. Les pourcentages sont détaillés pendant l’entretien." },
+  { q: "La formation est payante\u00a0?", a: "Non. Elle est gratuite, obligatoire, et réservée aux candidats retenus après l’entretien et le test." },
+  { q: "Qui gère la relation avec le club\u00a0?", a: "La Team Comm signe le contrat et facture le club. Toi, tu es son interlocuteur sur le terrain, et tu nous factures ta part." },
+  { q: "Quels secteurs recherchez-vous\u00a0?", a: "Nous recrutons sur [VOTRE ZONE]. Tu es plus loin\u00a0? Candidate quand même : on garde ton profil pour la suite." },
 ];

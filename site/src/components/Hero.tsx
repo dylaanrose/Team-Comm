@@ -9,6 +9,8 @@ type Props = {
   lines: [string, string, string];
   lead: string;
   cta: { label: string; href: string };
+  /** Second bouton, « Réserver 20 minutes » par défaut. */
+  alt?: { label: string; href: string };
   aside: ReactNode;
   photo: string;
   big?: boolean;
@@ -16,7 +18,7 @@ type Props = {
   children?: ReactNode;
 };
 
-export function Hero({ eyebrow, lines, lead, cta, aside, photo, big, wideAside, children }: Props) {
+export function Hero({ eyebrow, lines, lead, cta, alt = { label: "Réserver 20 minutes", href: "#contact" }, aside, photo, big, wideAside, children }: Props) {
   return (
     <section id="top" className="relative isolate overflow-clip px-(--page) pt-[clamp(40px,5vw,72px)] pb-[clamp(40px,5vw,72px)]">
       <div className="absolute inset-0 -z-10">
@@ -35,7 +37,7 @@ export function Hero({ eyebrow, lines, lead, cta, aside, photo, big, wideAside, 
           <p className="in mt-7 max-w-[540px] text-[clamp(17px,1.5vw,20px)] text-[#c9c9d4]" style={{ "--i": 4 } as React.CSSProperties}>{lead}</p>
           <div className="in mt-9 flex flex-wrap gap-x-5 gap-y-4" style={{ "--i": 5 } as React.CSSProperties}>
             <SkewLink href={cta.href} arrow>{cta.label}</SkewLink>
-            <SkewLink href="#contact" variant="line">Réserver 20 minutes</SkewLink>
+            <SkewLink href={alt.href} variant="line">{alt.label}</SkewLink>
           </div>
         </div>
         <div className={`in mx-auto w-full min-w-0 flex-[1_1_400px] ${wideAside ? "max-w-[560px]" : "max-w-[440px]"}`} style={{ "--i": 3 } as React.CSSProperties}>{aside}</div>
