@@ -1,8 +1,8 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { anchor } from "./Header";
+import { Logo } from "./Logo";
 
 export function Footer() {
   const path = usePathname();
@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="border-t border-line px-(--page) py-9">
       <div className="wrap flex flex-wrap items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <Image src="/brand/logo-carre.jpg" alt="Logo La Team Comm" width={64} height={64} className="rounded-lg" />
+          <Logo height={72} alt="Logo La Team Comm" />
           <div><div className="d text-[26px] leading-none!">La Team Comm</div><div className="mt-1 text-sm text-muted">L’agence créative au service du sport</div></div>
         </div>
         <div className="flex flex-wrap gap-x-7 gap-y-1 text-[15px]">

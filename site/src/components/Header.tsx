@@ -1,10 +1,10 @@
 "use client";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav } from "@/content/site";
+import { Logo } from "./Logo";
 import { SkewLink } from "./SkewButton";
 
 function Timecode() {
@@ -45,7 +45,7 @@ export function Header() {
       className={`sticky top-0 z-(--z-header) border-b border-line bg-noir/90 backdrop-blur-md transition-transform duration-500 ease-out ${hidden ? "-translate-y-full" : ""}`}>
       <div className="px-(--page) py-3.5"><div className="wrap flex items-center justify-between gap-6 max-sm:gap-3">
         <Link href="/" className="flex min-h-11 items-center gap-3" aria-label="La Team Comm, accueil">
-          <Image src="/brand/logo-carre.jpg" alt="" width={44} height={44} className="flex-none rounded-lg" />
+          <Logo height={46} className="flex-none" />
           <span className="d text-[26px] leading-none! tracking-[.04em] max-[420px]:hidden">La Team Comm</span>
         </Link>
         <Timecode />

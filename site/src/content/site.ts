@@ -21,7 +21,8 @@ export type PackName =
   | "Pack Signature"
   | "Site Express"
   | "Site Club"
-  | "Pack Grand Chelem";
+  | "Pack Grand Chelem"
+  | "Pack sur mesure";
 
 /** `monthly` : formule payée au mois, donc concernée par la durée d'engagement. */
 export const packOptions: { value: PackName; label: string; monthly?: boolean }[] = [
@@ -32,6 +33,7 @@ export const packOptions: { value: PackName; label: string; monthly?: boolean }[
   { value: "Site Express", label: "Site web : Site Express, 490 € une fois" },
   { value: "Site Club", label: "Site web : Site Club, 890 € une fois" },
   { value: "Pack Grand Chelem", label: "Pack Grand Chelem : pack communication + site à −20 %", monthly: true },
+  { value: "Pack sur mesure", label: "Je crée mon pack : pack sur mesure, sur devis" },
 ];
 
 export type Photo = { src: string; alt: string };
@@ -198,6 +200,48 @@ export const packsSite: Pack[] = [
   },
 ];
 
+/** « Je crée mon pack » : `once` = option à cocher, sinon quantité par mois. */
+export type Service = { name: string; hint: string; once?: boolean };
+export const servicesSurMesure: { title: string; items: Service[] }[] = [
+  {
+    title: "Visuels",
+    items: [
+      { name: "Affiche d’avant-match", hint: "L’annonce de la rencontre, à vos couleurs" },
+      { name: "Visuel de résultat", hint: "Le score du week-end, avec votre partenaire" },
+      { name: "Composition d’équipe", hint: "Le onze de départ avant le coup d’envoi" },
+      { name: "Visuel d’annonce", hint: "Recrutement, événement, tournoi, assemblée" },
+      { name: "Visuel partenaire", hint: "Mise en avant d’un sponsor" },
+    ],
+  },
+  {
+    title: "Vidéos",
+    items: [
+      { name: "Reel", hint: "Challenge, trend, coulisses, format vertical" },
+      { name: "Interview de match", hint: "Joueur ou coach au micro, sous-titrée" },
+      { name: "Résumé de match", hint: "Les temps forts de la rencontre en vidéo" },
+      { name: "Présentation de joueur", hint: "Portrait vidéo d’un joueur ou d’une joueuse" },
+    ],
+  },
+  {
+    title: "Publications et stories",
+    items: [
+      { name: "Publication de match", hint: "Le post du jour J, texte et visuel" },
+      { name: "Carrousel photos", hint: "Plusieurs photos de la rencontre en un post" },
+      { name: "Story", hint: "Avant-match, en direct, résultat" },
+      { name: "Reportage photo", hint: "Une rencontre photographiée au bord du terrain" },
+    ],
+  },
+  {
+    title: "Options",
+    items: [
+      { name: "Identité visuelle du club", hint: "Logo, couleurs, typographies", once: true },
+      { name: "Modèles Canva", hint: "Vos visuels prêts à remplir", once: true },
+      { name: "Media Day", hint: "Séance photo et vidéo de l’effectif", once: true },
+      { name: "Programmation des réseaux", hint: "Planning et publication sur Instagram et Facebook", once: true },
+    ],
+  },
+];
+
 /** Pack Grand Chelem : le pack communication au tarif normal, le site remisé. */
 export const grandChelem = {
   siteOff: 20,
@@ -278,3 +322,19 @@ export const faqTeam = [
   { q: "Qui gère la relation avec le club\u00a0?", a: "La Team Comm signe le contrat et facture le club. Toi, tu es son interlocuteur sur le terrain, et tu nous factures ta part." },
   { q: "Quels secteurs recherchez-vous\u00a0?", a: "Nous recrutons sur [VOTRE ZONE]. Tu es plus loin\u00a0? Candidate quand même : on garde ton profil pour la suite." },
 ];
+
+/* ---------- Résultats : AS Bischoffsheim, statistiques Meta (captures du 13 décembre 2026) ---------- */
+export const resultats = {
+  intro: "Depuis plus d’un an et demi, nous faisons vivre les réseaux de l’AS Bischoffsheim, club de football en Régional 3 dans le Grand Est. Voici ce que ça donne.",
+  source: "Statistiques Meta Business Suite, Facebook et Instagram, du 25 août 2025 au 13 décembre 2026. Abonnés Instagram : 90 derniers jours.",
+  plateformes: [
+    { nom: "Facebook", vues: 2365673, abonnes: 2425, croissance: "+51 %", periode: "en 16 mois" },
+    { nom: "Instagram", vues: 1388121, abonnes: 915, croissance: "+56,9 %", periode: "en 90 jours" },
+  ],
+  faits: [
+    { chiffre: "76 %", texte: "des vues viennent de personnes qui ne suivaient pas encore le club" },
+    { chiffre: "189 jours", texte: "de vidéo regardée sur Facebook, en temps cumulé" },
+    { chiffre: "125 472", texte: "vues pour une seule interview, sur Facebook" },
+    { chiffre: "127 516", texte: "visites de la page Facebook du club, +136 %" },
+  ],
+};

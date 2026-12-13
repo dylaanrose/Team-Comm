@@ -5,6 +5,7 @@ import { GrandChelem } from "@/components/GrandChelem";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { OffersList } from "@/components/OffersList";
+import { Resultats } from "@/components/Resultats";
 import { RowList } from "@/components/RowList";
 import { Section } from "@/components/Section";
 import { Showcase } from "@/components/Showcase";
@@ -21,12 +22,13 @@ export default function Accueil() {
       <Marquee />
       <Cinema />
       <Section light id="constat" n="01" label="Constat" title={"Pas de community manager ? C’est normal."}><RowList rows={constat} /></Section>
-      <Section id="offres" n="02" label="Offres" title="Trois façons de nous confier votre image"><OffersList /></Section>
+      <Section id="resultats" n="02" label="Résultats" title="La preuve par le terrain"><Resultats /></Section>
+      <Section light id="offres" n="03" label="Offres" title="Trois façons de nous confier votre image"><OffersList /></Section>
       <GrandChelem />
-      <Section light id="methode" n="03" label="Méthode" title="Un démarrage en quatre étapes"><Steps items={etapesAccueil} /></Section>
-      <Section id="realisations" n="04" label="Réalisations" title="Ce que ça donne sur le terrain"><Showcase /></Section>
-      <Section light id="faq" n="05" label="Questions" title="Ce que les clubs nous demandent"><Faq items={faqAccueil} /></Section>
-      <Contact n="06" />
+      <Section light id="methode" n="04" label="Méthode" title="Un démarrage en quatre étapes"><Steps items={etapesAccueil} /></Section>
+      <Section id="realisations" n="05" label="Réalisations" title="Ce que ça donne sur le terrain"><Showcase /></Section>
+      <Section light id="faq" n="06" label="Questions" title="Ce que les clubs nous demandent"><Faq items={faqAccueil} /></Section>
+      <Contact n="07" />
     </>
   );
 }

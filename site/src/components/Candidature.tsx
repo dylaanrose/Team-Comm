@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { choixCandidature as choix, delaiReponse } from "@/content/site";
+import { choixCandidature as choix, contact, delaiReponse } from "@/content/site";
+import { envoyer } from "@/lib/envoi";
 import { Section } from "./Section";
 import { SkewButton } from "./SkewButton";
 
@@ -12,6 +13,8 @@ export function Candidature({ n }: { n: string }) {
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [fail, setFail] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const status = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
@@ -24,8 +27,7 @@ export function Candidature({ n }: { n: string }) {
 
   const go = (to: number) => { moved.current = true; setErrors({}); setStep(to); };
 
-  // Démonstration : rien n'est transmis. Brancher l'envoi ici, comme pour le formulaire des clubs.
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const scope = e.currentTarget.querySelector(`[data-step="${step}"]`)!;
     const fields = Array.from(scope.querySelectorAll<HTMLInputElement>("input, select, textarea"));
@@ -39,6 +41,11 @@ export function Candidature({ n }: { n: string }) {
     const first = fields.find((el) => next[el.name]);
     if (first) return first.focus();
     if (!last) return go(step + 1);
+    setSending(true);
+    const err = await envoyer("createur", e.currentTarget);
+    setSending(false);
+    setFail(err ?? "");
+    if (err) return;
     setSent(true);
     requestAnimationFrame(() => status.current?.focus());
   };
@@ -78,11 +85,12 @@ export function Candidature({ n }: { n: string }) {
             <div ref={status} tabIndex={-1} role="status" className="pop flex flex-col items-center gap-3 text-center outline-none">
               <div className="d text-[64px] text-bleu">Candidature reçue.</div>
               <p>Si ton travail correspond à ce qu’on cherche, on t’appelle sous {delaiReponse} pour un échange de 20 minutes.</p>
-              <p className="text-[15px] text-muted">Maquette&nbsp;: l’envoi réel sera branché à la mise en ligne.</p>
+              <p className="text-[15px] text-muted">Un e-mail de confirmation vient de partir à ton adresse.</p>
               <SkewButton type="button" variant="line" onClick={() => setSent(false)}>Modifier ma candidature</SkewButton>
             </div>
           ) : (
-            <form ref={form} onSubmit={submit} noValidate>
+            <form ref={form} onSubmit={submit} noValidate className="relative">
+              <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px" />
               <div className="mb-8">
                 <div className="e text-center text-bleu!" aria-live="polite">Étape {step + 1} sur {steps.length}</div>
                 <div className="mt-3 h-1 bg-line">
@@ -144,8 +152,9 @@ export function Candidature({ n }: { n: string }) {
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
                 {step > 0 && <SkewButton type="button" variant="line" onClick={() => go(step - 1)}>Retour</SkewButton>}
-                <SkewButton type="submit" arrow>{last ? "Envoyer ma candidature" : "Continuer"}</SkewButton>
-                <span className="text-sm text-muted">{last ? <>Maquette&nbsp;: rien n’est encore envoyé.</> : <span className="max-md:hidden">ou appuie sur Entrée ↵</span>}</span>
+                <SkewButton type="submit" arrow disabled={sending}>{sending ? "Envoi…" : last ? "Envoyer ma candidature" : "Continuer"}</SkewButton>
+                {!last && <span className="text-sm text-muted max-md:hidden">ou appuie sur Entrée ↵</span>}
+                {fail && <p role="alert" className="field-error w-full text-center">{fail} Tu peux aussi nous écrire&nbsp;: {contact.direct}</p>}
               </div>
             </form>
           )}

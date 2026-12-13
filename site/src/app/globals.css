@@ -356,9 +356,17 @@ summary span:first-child { transition: translate 0.4s var(--ease-expo); }
 .chip:has(:focus-visible) { outline: 3px solid var(--color-bleu); outline-offset: 3px; }
 .chip input:focus-visible { outline: none; }
 .light .field-error { color: #c62828; }
+.logo-clair, .light .logo-sombre { display: none; }
+.light .logo-clair { display: block; }
 .light :is(.field [aria-invalid="true"], .chip:has([aria-invalid="true"])) { border-color: #c62828; }
 .step-in { animation: step-in 0.5s var(--ease-expo); }
 @keyframes step-in { from { opacity: 0; translate: 28px 0; } }
+
+/* ---------- Je crée mon pack ---------- */
+.stepper button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--color-blanc); font-size: 22px; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.stepper button:disabled { opacity: 0.3; cursor: default; }
+@media (hover: hover) { .stepper button:not(:disabled):hover { background: var(--color-blanc); color: var(--color-noir); } }
+li[data-on="true"] .d { color: var(--color-bleu); }
 
 /* ---------- Accréditation (page Rejoindre) ---------- */
 .badge { transform-origin: 50% 0; rotate: -3deg; animation: badge-swing 1.8s var(--ease-expo) 0.4s backwards; transition: rotate 0.6s var(--ease-expo); }

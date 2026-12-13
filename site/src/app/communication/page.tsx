@@ -3,6 +3,7 @@ import { Contact } from "@/components/Contact";
 import { Financing } from "@/components/Financing";
 import { GrandChelem } from "@/components/GrandChelem";
 import { Hero } from "@/components/Hero";
+import { PackBuilder } from "@/components/PackBuilder";
 import { PackToggle } from "@/components/PackToggle";
 import { RowList } from "@/components/RowList";
 import { Section } from "@/components/Section";
@@ -33,9 +34,10 @@ export default function Communication() {
       </Hero>
       <Section light id="metiers" n="01" label="Métiers" title="Quatre métiers, une équipe"><RowList rows={metiers} /></Section>
       <Section id="packs" n="02" label="Packs" title="Quatre packs, deux façons de travailler"><PackToggle /></Section>
-      <Section light id="financement" n="03" label="Financement"><Financing /></Section>
+      <Section light id="sur-mesure" n="03" label="Sur mesure" title="Je crée mon pack"><PackBuilder /></Section>
+      <Section id="financement" n="04" label="Financement" raised><Financing /></Section>
       <GrandChelem />
-      <Contact n="04" />
+      <Contact n="05" />
     </>
   );
 }

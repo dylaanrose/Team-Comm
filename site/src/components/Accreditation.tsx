@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { photos } from "@/content/site";
+import { Logo } from "./Logo";
 
 const Line = ({ k, v }: { k: string; v: string }) => (
   <div><dt className="text-xs font-semibold tracking-[.14em] text-muted uppercase">{k}</dt><dd className="font-semibold">{v}</dd></div>
@@ -30,7 +31,7 @@ export function Accreditation() {
         </div>
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-line px-6 py-4">
           <span className="flex items-center gap-2.5">
-            <Image src="/brand/logo-carre.jpg" alt="" width={36} height={36} className="rounded-md" />
+            <Logo height={34} />
             <span className="d text-[22px] whitespace-nowrap">La Team Comm</span>
           </span>
           <span className="text-right text-xs font-semibold tracking-[.12em] text-muted uppercase">Accès bord terrain</span>

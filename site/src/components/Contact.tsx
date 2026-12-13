@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
 import { contact, packOptions, type PackName } from "@/content/site";
+import { envoyer } from "@/lib/envoi";
 import { engagements, type Engagement } from "@/lib/price";
 import { usePack } from "./PackContext";
 import { Section } from "./Section";
@@ -14,11 +15,12 @@ export function Contact({ n }: { n: string }) {
   const monthly = packOptions.find((o) => o.value === pack)?.monthly;
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [fail, setFail] = useState("");
   const [values, setValues] = useState({ nom: "", club: "", email: "", sport: "" });
   const status = useRef<HTMLDivElement>(null);
 
-  // Démonstration : rien n'est transmis. Brancher l'envoi ici (Web3Forms, Resend…).
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const next: Errors = {};
@@ -30,6 +32,11 @@ export function Contact({ n }: { n: string }) {
     setErrors(next);
     const first = Object.keys(next)[0];
     if (first) return (form.elements.namedItem(first) as HTMLInputElement).focus();
+    setSending(true);
+    const err = await envoyer("club", form);
+    setSending(false);
+    setFail(err ?? "");
+    if (err) return;
     setSent(true);
     requestAnimationFrame(() => status.current?.focus());
   };
@@ -60,11 +67,12 @@ export function Contact({ n }: { n: string }) {
             <div ref={status} tabIndex={-1} role="status" className="pop flex flex-col items-center gap-3 text-center outline-none">
               <div className="d text-[64px] text-bleu">C’est noté.</div>
               <p>Nous revenons vers vous rapidement pour fixer un rendez-vous au club.</p>
-              <p className="text-[15px] text-muted">Maquette&nbsp;: l’envoi réel sera branché à la mise en ligne.</p>
+              <p className="text-[15px] text-muted">Un e-mail de confirmation vient de partir à votre adresse.</p>
               <SkewButton type="button" variant="line" onClick={() => setSent(false)}>Modifier ma demande</SkewButton>
             </div>
           ) : (
-            <form onSubmit={submit} noValidate className="flex flex-col gap-4.5">
+            <form onSubmit={submit} noValidate className="relative flex flex-col gap-4.5">
+              <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px" />
               <div className="flex flex-wrap gap-4.5">{input("nom", "Votre nom", { autoComplete: "name" })}{input("club", "Votre club", { autoComplete: "organization" })}</div>
               <div className="flex flex-wrap gap-4.5">{input("email", "E-mail", { type: "email", autoComplete: "email" })}{input("sport", "Sport (facultatif)")}</div>
               <label className="field">Formule qui vous intéresse
@@ -84,8 +92,8 @@ export function Contact({ n }: { n: string }) {
                 <textarea name="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} />
               </label>
               <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-                <SkewButton type="submit" arrow>Envoyer ma demande</SkewButton>
-                <span className="text-sm text-muted">Maquette&nbsp;: rien n’est encore envoyé.</span>
+                <SkewButton type="submit" arrow disabled={sending}>{sending ? "Envoi…" : "Envoyer ma demande"}</SkewButton>
+                {fail && <p role="alert" className="field-error w-full text-center">{fail} Vous pouvez aussi nous écrire&nbsp;: {contact.direct}</p>}
               </div>
             </form>
           )}

@@ -4,8 +4,8 @@ import { euro } from "@/lib/price";
 
 const digits = Array.from({ length: 10 }, (_, i) => i);
 
-/** Prix façon tableau d'affichage. `onView` : part de zéro à la première apparition. */
-export function RollingNumber({ value, onView }: { value: number; onView?: boolean }) {
+/** Chiffres façon tableau d'affichage (prix par défaut). `onView` : part de zéro à la première apparition. */
+export function RollingNumber({ value, onView, format = euro }: { value: number; onView?: boolean; format?: (n: number) => string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [zero, setZero] = useState(false);
   useEffect(() => {
@@ -18,10 +18,10 @@ export function RollingNumber({ value, onView }: { value: number; onView?: boole
     io.observe(el);
     return () => io.disconnect();
   }, [onView]);
-  const chars = [...euro(value)];
+  const chars = [...format(value)];
   return (
     <span ref={ref}>
-      <span className="sr-only">{euro(value)}</span>
+      <span className="sr-only">{format(value)}</span>
       <span className="roll" aria-hidden="true">
         {chars.map((c, i) => {
           const key = chars.length - i; // clé depuis la droite : les unités gardent leur colonne

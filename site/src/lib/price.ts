@@ -1,5 +1,6 @@
-export const euro = (n: number) =>
-  String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+/** Nombre avec espaces insécables entre les milliers : 2 365 673. */
+export const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+export const euro = (n: number) => nombre(n) + "\u00a0€";
 
 /** Durée d'engagement : le tarif affiché de base vaut pour un mois. */
 export const engagements = [

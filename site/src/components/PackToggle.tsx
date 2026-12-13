@@ -30,6 +30,7 @@ export function PackToggle() {
           </div>
         </div>
       )}
+      <p className="mt-4 text-center text-[15px]"><a href="#sur-mesure" className="underline decoration-line underline-offset-4 hover:decoration-bleu">Aucun pack ne vous correspond&nbsp;? Créez le vôtre</a></p>
     </>
   );
 }
