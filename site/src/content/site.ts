@@ -238,6 +238,13 @@ export const faqSite = [
 
 export const delaiReponse = "[X] jours";
 
+/** Propositions à cocher du formulaire de candidature. */
+export const choixCandidature = {
+  competences: ["Tournage", "Montage", "Photo", "Visuels (Canva, Photoshop…)", "Motion design", "Face caméra", "Interviews"],
+  materiel: ["Smartphone", "Appareil photo hybride ou reflex", "Caméra", "Trépied", "Stabilisateur (gimbal)", "Micro-cravate", "Micro-canon", "Éclairage LED", "Drone", "Ordinateur pour le montage"],
+  logiciels: ["CapCut", "Premiere Pro", "Final Cut Pro", "DaVinci Resolve", "After Effects", "Lightroom", "Photoshop", "Canva", "InShot", "VN"],
+};
+
 export const rowsTeam: Row[] = [
   { title: "Des missions payées", text: "Tu fais déjà le travail, souvent gratuitement. Avec la team, chaque mission est rémunérée.", photo: photos.victoire },
   { title: "Des clubs qu’on t’apporte", text: "On signe les clubs, on t’envoie sur ceux de ton secteur. Tu te concentres sur le terrain, pas sur la prospection.", photo: photos.panneaux },

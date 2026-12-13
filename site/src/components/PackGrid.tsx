@@ -21,7 +21,7 @@ export function PackGrid({ packs, note, engagement }: { packs: Pack[]; note: str
   return (
     <>
       {engagement && (
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col items-center">
           <div className="e mb-3">Durée d’engagement</div>
           <Segmented label="Durée d’engagement" options={engagementOptions} value={ctx.engagement} onChange={ctx.setEngagement} />
         </div>
@@ -43,7 +43,7 @@ export function PackGrid({ packs, note, engagement }: { packs: Pack[]; note: str
           );
         })}
       </div>
-      <p className="mt-6 text-[15px] text-muted">{note}</p>
+      <p className="mt-6 text-center text-[15px] text-muted">{note}</p>
     </>
   );
 }

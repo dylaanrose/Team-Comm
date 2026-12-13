@@ -17,7 +17,7 @@ const Shot = ({ p, className }: { p: { src: string; alt: string }; className: st
 export function Showcase() {
   return (
     <>
-      <p className="mt-5 text-muted">Exemples de rendu, pour un club fictif.</p>
+      <p className="mt-5 text-center text-muted">Exemples de rendu, pour un club fictif.</p>
       <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         <Piece title="Affiche de match" drift={16}><Affiche /></Piece>
         <Piece title="Reportage photo" drift={52} className="lg:mt-14">

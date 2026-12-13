@@ -69,6 +69,20 @@ p { text-wrap: pretty; }
   color: var(--color-muted);
 }
 .wrap { max-width: 1280px; margin-inline: auto; }
+
+/* Section claire : les jetons s'inversent pour tout ce qu'elle contient.
+   Le bleu y devient violet : jamais de texte bleu sur fond clair (charte). */
+.light {
+  --color-noir: #f5f5f5;
+  --color-blanc: #0a0a0a;
+  --color-muted: #4a4a58;
+  --color-line: #d3d3db;
+  --color-surface: #e9e9ef;
+  --color-raised: #ececf1;
+  --color-bleu: #7b3cff;
+  color: var(--color-blanc);
+  color-scheme: light;
+}
 .pad { padding: clamp(64px, 8vw, 120px) var(--page); }
 
 /* ---------- Slashes de marque ---------- */
@@ -214,7 +228,7 @@ p { text-wrap: pretty; }
   .drift { animation: drift linear both; animation-timeline: view(); }
   @keyframes drift { from { translate: 0 var(--drift, 40px); } to { translate: 0 calc(var(--drift, 40px) * -1); } }
   .slide-x { animation: slide-x linear both; animation-timeline: view(); }
-  @keyframes slide-x { from { translate: 6% 0; } to { translate: -4% 0; } }
+  @keyframes slide-x { from { translate: 5% 0; } to { translate: -5% 0; } }
   .shutter { animation: shutter linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
   @keyframes shutter { from { clip-path: polygon(30% 22%, 78% 22%, 70% 78%, 22% 78%); } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
   .photo-drift { animation: photo-drift linear both; animation-timeline: view(); }
@@ -341,6 +355,10 @@ summary span:first-child { transition: translate 0.4s var(--ease-expo); }
 .chip:has([aria-invalid="true"]) { border-color: #ff8a80; }
 .chip:has(:focus-visible) { outline: 3px solid var(--color-bleu); outline-offset: 3px; }
 .chip input:focus-visible { outline: none; }
+.light .field-error { color: #c62828; }
+.light :is(.field [aria-invalid="true"], .chip:has([aria-invalid="true"])) { border-color: #c62828; }
+.step-in { animation: step-in 0.5s var(--ease-expo); }
+@keyframes step-in { from { opacity: 0; translate: 28px 0; } }
 
 /* ---------- Accréditation (page Rejoindre) ---------- */
 .badge { transform-origin: 50% 0; rotate: -3deg; animation: badge-swing 1.8s var(--ease-expo) 0.4s backwards; transition: rotate 0.6s var(--ease-expo); }

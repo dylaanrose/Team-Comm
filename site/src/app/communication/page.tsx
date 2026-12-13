@@ -31,9 +31,9 @@ export default function Communication() {
           ))}
         </div>
       </Hero>
-      <Section id="metiers" n="01" label="Métiers" title="Quatre métiers, une équipe"><RowList rows={metiers} /></Section>
+      <Section light id="metiers" n="01" label="Métiers" title="Quatre métiers, une équipe"><RowList rows={metiers} /></Section>
       <Section id="packs" n="02" label="Packs" title="Quatre packs, deux façons de travailler"><PackToggle /></Section>
-      <Section id="financement" n="03" label="Financement" raised><Financing /></Section>
+      <Section light id="financement" n="03" label="Financement"><Financing /></Section>
       <GrandChelem />
       <Contact n="04" />
     </>

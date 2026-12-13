@@ -12,7 +12,7 @@ export function PackToggle() {
   const [mode, setMode] = useState<"team" | "auto">("team");
   return (
     <>
-      <Segmented label="Qui publie" options={modes} value={mode} onChange={setMode} className="mt-8" />
+      <div className="mt-8 flex justify-center"><Segmented label="Qui publie" options={modes} value={mode} onChange={setMode} /></div>
       {mode === "team" ? (
         <PackGrid engagement packs={packsCommunication} note={"Une équipe suivie, quatre semaines de compétition par mois. Équipe supplémentaire dès 90 € par mois."} />
       ) : (

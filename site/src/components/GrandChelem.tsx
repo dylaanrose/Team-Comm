@@ -31,15 +31,13 @@ export function GrandChelem() {
       <div className="absolute inset-0 -z-10 mix-blend-multiply">
         <LazyVideo src="/media/mediaday.mp4" poster="/media/mediaday-poster.jpg" className="size-full object-cover opacity-85 contrast-115 grayscale" />
       </div>
-      <div className="absolute inset-0 -z-10 bg-linear-to-l from-[#1c0a45]/90 via-[#1c0a45]/60 via-50% to-transparent to-75% max-md:bg-[#1c0a45]/60 max-md:bg-none" />
-      <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-8">
-        <div className="min-w-0 flex-[1_1_min(380px,100%)]">
-          <div className="e mb-4 text-blanc!">Communication + site web</div>
-          <h2 className="d slide-x text-[clamp(64px,10vw,156px)] leading-[.84]!">Pack Grand Chelem</h2>
-        </div>
-        <div className="min-w-0 flex-[1_1_min(380px,100%)]">
-          <p className="mb-6 text-[19px]">Le pack communication et le site du club, confiés à une seule équipe. La communication reste au tarif du pack, le site est remisé de {grandChelem.siteOff}&nbsp;%.</p>
-          <div className="flex flex-col gap-5">
+      <div className="absolute inset-0 -z-10 bg-[#1c0a45]/65" />
+      <div className="wrap flex flex-col items-center text-center">
+        <div className="e mb-4 text-blanc!">Communication + site web</div>
+        <h2 className="d slide-x text-[clamp(56px,9vw,140px)] leading-[.84]!">Pack Grand Chelem</h2>
+        <div className="mt-8 flex max-w-[760px] flex-col items-center">
+          <p className="mb-7 max-w-[600px] text-[19px]">Le pack communication et le site du club, confiés à une seule équipe. La communication reste au tarif du pack, le site est remisé de {grandChelem.siteOff}&nbsp;%.</p>
+          <div className="flex flex-col items-center gap-5">
             {([
               ["Pack communication", commOptions, commName, setComm],
               ["Site", siteOptions, siteName, setSite],
@@ -54,7 +52,7 @@ export function GrandChelem() {
               <Segmented label="Durée d’engagement du pack communication" options={engagementOptions} value={engagement} onChange={setEngagement} />
             </div>
           </div>
-          <div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-5 border-t border-blanc/50 pt-6">
+          <div className="mt-8 flex w-full flex-wrap items-end justify-center gap-x-10 gap-y-5 border-t border-blanc/50 pt-6">
             <div>
               <div className="d text-[76px] leading-none!"><RollingNumber value={monthly} /></div>
               <div className="text-[15px]">par mois pour la communication</div>

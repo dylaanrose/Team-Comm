@@ -45,19 +45,19 @@ export function Contact({ n }: { n: string }) {
 
   return (
     <Section id="contact" n={n} label="Contact" raised>
-      <div className="flex flex-wrap gap-x-18 gap-y-10">
-        <div className="min-w-0 flex-[1_1_300px]">
-          <h2 className="d rv-title text-[clamp(64px,8.4vw,128px)] leading-[.86]!">On en parle&nbsp;?</h2>
-          <p className="mt-6 mb-7 max-w-[420px] text-muted">20 minutes au club ou en visio. Nous venons avec l’affiche de votre prochain match, à vos couleurs.</p>
-          <div className="flex flex-col gap-1.5 border-t border-line pt-5">
+      <div className="mx-auto max-w-[760px]">
+        <div className="text-center">
+          <h2 className="d rv-title mt-5 text-[clamp(56px,7vw,104px)] leading-[.86]!">On en parle&nbsp;?</h2>
+          <p className="mx-auto mt-5 max-w-[460px] text-muted">20 minutes au club ou en visio. Nous venons avec l’affiche de votre prochain match, à vos couleurs.</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[15px]">
             <span className="font-semibold">{contact.names}</span>
             <span className="text-muted">{contact.direct}</span>
             <span className="text-muted">{contact.social}</span>
           </div>
         </div>
-        <div className="min-w-0 flex-[1.3_1_min(360px,100%)]">
+        <div className="mt-11 border-t border-line pt-10">
           {sent ? (
-            <div ref={status} tabIndex={-1} role="status" className="pop flex flex-col items-start gap-3 outline-none">
+            <div ref={status} tabIndex={-1} role="status" className="pop flex flex-col items-center gap-3 text-center outline-none">
               <div className="d text-[64px] text-bleu">C’est noté.</div>
               <p>Nous revenons vers vous rapidement pour fixer un rendez-vous au club.</p>
               <p className="text-[15px] text-muted">Maquette&nbsp;: l’envoi réel sera branché à la mise en ligne.</p>
@@ -83,7 +83,7 @@ export function Contact({ n }: { n: string }) {
               <label className="field">Votre message (facultatif)
                 <textarea name="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} />
               </label>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
                 <SkewButton type="submit" arrow>Envoyer ma demande</SkewButton>
                 <span className="text-sm text-muted">Maquette&nbsp;: rien n’est encore envoyé.</span>
               </div>

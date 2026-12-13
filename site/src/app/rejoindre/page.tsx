@@ -21,9 +21,9 @@ export default function Rejoindre() {
         lead={"Depuis plus d’un an et demi, on crée le contenu des clubs de la région. Tu fais pareil pour le tien ? Travaille avec nous, sur des missions rémunérées."}
         cta={{ label: "Postuler", href: "#candidature" }} alt={{ label: "Voir le parcours", href: "#parcours" }}
         aside={<Accreditation />} photo={photos.film.src} />
-      <Section id="deal" n="01" label="Le deal" title="Ce que la team t’apporte"><RowList rows={rowsTeam} /></Section>
+      <Section light id="deal" n="01" label="Le deal" title="Ce que la team t’apporte"><RowList rows={rowsTeam} /></Section>
       <Section id="parcours" n="02" label="Parcours" title="De la candidature à ta première mission"><Steps items={etapesTeam} /></Section>
-      <Section id="remuneration" n="03" label="Rémunération" title="Deux façons de gagner">
+      <Section light id="remuneration" n="03" label="Rémunération" title="Deux façons de gagner">
         <div className="mt-11 grid border-t border-t-blanc md:grid-cols-2">
           {gainsTeam.map((g) => (
             <article key={g.key} className="border-b border-line py-8 md:px-7 md:first:border-r md:first:pl-0">
@@ -33,16 +33,16 @@ export default function Rejoindre() {
             </article>
           ))}
         </div>
-        <p className="mt-6 text-[15px] text-muted">Les pourcentages sont détaillés pendant l’entretien. La Team Comm signe et facture le club, tu nous factures ta part.</p>
+        <p className="mt-6 text-center text-[15px] text-muted">Les pourcentages sont détaillés pendant l’entretien. La Team Comm signe et facture le club, tu nous factures ta part.</p>
       </Section>
       <Section id="profils" n="04" label="Profils" title="On ne prend pas tout le monde">
         <div className="mt-11 grid gap-x-14 gap-y-10 md:grid-cols-2">
           <div><h3 className="d text-[34px]">Ce qu’on regarde</h3><CheckList items={profilTeam.regarde} className="mt-4" /></div>
           <div><h3 className="d text-[34px]">Ce qu’on attend</h3><CheckList items={profilTeam.attend} className="mt-4" /></div>
         </div>
-        <p className="d mt-12 max-w-[820px] text-[clamp(30px,3.4vw,44px)]">Un créateur référent par club, <span className="text-bleu">des places limitées par secteur.</span></p>
+        <p className="d mx-auto mt-12 max-w-[820px] text-center text-[clamp(30px,3.4vw,44px)]">Un créateur référent par club, <span className="text-bleu">des places limitées par secteur.</span></p>
       </Section>
-      <Section id="faq" n="05" label="Questions" title="Ce que les créateurs nous demandent"><Faq items={faqTeam} /></Section>
+      <Section light id="faq" n="05" label="Questions" title="Ce que les créateurs nous demandent"><Faq items={faqTeam} /></Section>
       <Candidature n="06" />
     </>
   );
