@@ -58,8 +58,9 @@ export function Contact({ n }: { n: string }) {
           <p className="mx-auto mt-5 max-w-[460px] text-muted">20 minutes au club ou en visio. Nous venons avec l’affiche de votre prochain match, à vos couleurs.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[15px]">
             <span className="font-semibold">{contact.names}</span>
-            <span className="text-muted">{contact.direct}</span>
-            <span className="text-muted">{contact.social}</span>
+            <a className="text-muted hover:text-blanc" href={`tel:+33${contact.tel.replace(/\s/g, "").slice(1)}`}>{contact.tel}</a>
+            <a className="text-muted hover:text-blanc" href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a className="text-muted hover:text-blanc" href={contact.instagram} target="_blank" rel="noopener">Instagram @lateamcomm</a>
           </div>
         </div>
         <div className="mt-11 border-t border-line pt-10">

@@ -8,10 +8,13 @@ export const nav = [
   { label: "Rejoindre", href: "/rejoindre" },
 ];
 
+// Prénoms seulement, par discrétion.
 export const contact = {
-  names: "[Prénom Nom] et [Prénom Nom]",
-  direct: "[téléphone] · [e-mail]",
-  social: "[compte Instagram]",
+  names: "Morgane, Elena et Dylan",
+  tel: "06 27 80 33 39",
+  email: "studio@lateamcomm.fr",
+  instagram: "https://www.instagram.com/lateamcomm",
+  direct: "06 27 80 33 39 · studio@lateamcomm.fr", // repris dans les messages d'erreur des formulaires
 };
 
 export type PackName =
@@ -268,7 +271,7 @@ export const etapesAccueil = [
 export const etapesSite = [
   { title: "Le brief", text: "20 minutes pour comprendre le club, ses équipes et ce que vos visiteurs cherchent." },
   { title: "La maquette", text: "Vous voyez le site à vos couleurs avant qu’il existe. Vous validez, ou nous corrigeons." },
-  { title: "La mise en ligne", text: "Nous publions le site sur votre nom de domaine. Délai : [X] semaines." },
+  { title: "La mise en ligne", text: "Nous publions le site sur votre nom de domaine. Délai : 2 à 3 semaines." },
   { title: "La formation", text: "Une heure avec vos bénévoles pour publier un résultat ou une actualité." },
 ];
 
@@ -277,7 +280,7 @@ export const faqAccueil = [
   { q: "Un bénévole s’en occupe déjà. Que devient-il ?", a: "Il garde la main. Le Kit Club lui rend ses soirées, un pack Team Comm le libère pour le terrain." },
   { q: "Sommes-nous engagés sur la durée ?", a: "Vous choisissez : au mois, à la demi-saison (−5 %) ou à la saison complète (−15 %). Vous pouvez commencer par un mois pour juger sur pièces." },
   { q: "Et les photos des enfants ?", a: "Nous fournissons le modèle d’autorisation de droit à l’image et nous ne publions que les licenciés autorisés." },
-  { q: "Jusqu’où vous déplacez-vous ?", a: "Nous couvrons [VOTRE ZONE]. Au-delà, le Pack Essentiel, le Kit Club et les sites web se font à distance." },
+  { q: "Jusqu’où vous déplacez-vous ?", a: "Nous couvrons toute l’Alsace. Au-delà, le Pack Essentiel, le Kit Club et les sites web se font à distance." },
 ];
 
 export const faqSite = [
@@ -289,7 +292,7 @@ export const faqSite = [
 
 /* ---------- Page « Rejoins la team » (créateurs, tutoiement) ---------- */
 
-export const delaiReponse = "[X] jours";
+export const delaiReponse = "48\u00a0heures";
 
 /** Propositions à cocher du formulaire de candidature. */
 export const choixCandidature = {
@@ -328,8 +331,8 @@ export const faqTeam = [
   { q: "Il faut du matériel professionnel\u00a0?", a: "Non. Un téléphone récent et un micro-cravate suffisent pour commencer. On regarde ce que tu fais, pas ce avec quoi tu le fais." },
   { q: "Combien je peux gagner\u00a0?", a: "Ça dépend du nombre de missions que tu prends et des clubs que tu apportes. Les pourcentages sont détaillés pendant l’entretien." },
   { q: "La formation est payante\u00a0?", a: "Non. Elle est gratuite, obligatoire, et réservée aux candidats retenus après l’entretien et le test." },
-  { q: "Qui gère la relation avec le club\u00a0?", a: "La Team Comm signe le contrat et facture le club. Toi, tu es son interlocuteur sur le terrain, et tu nous factures ta part." },
-  { q: "Quels secteurs recherchez-vous\u00a0?", a: "Nous recrutons sur [VOTRE ZONE]. Tu es plus loin\u00a0? Candidate quand même : on garde ton profil pour la suite." },
+  { q: "Qui gère la relation avec le club\u00a0?", a: "Le contrat est signé et facturé par l’entreprise de la team qui porte la prestation : Eclipsia pour la communication, Agoria pour les sites web. Toi, tu es l’interlocuteur du club sur le terrain, et tu factures ta part à cette entreprise." },
+  { q: "Quels secteurs recherchez-vous\u00a0?", a: "Nous recrutons dans toute l’Alsace. Tu es plus loin\u00a0? Candidate quand même : on garde ton profil pour la suite." },
 ];
 
 /* ---------- Résultats : AS Bischoffsheim, statistiques Meta (captures du 13 décembre 2026) ---------- */
