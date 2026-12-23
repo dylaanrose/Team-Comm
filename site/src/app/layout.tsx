@@ -11,11 +11,12 @@ const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", axes: ["opsz"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  // À renseigner au déploiement : adresse publique du site (images de partage).
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  // Adresse publique du site : sert aux liens des images de partage (aperçu du lien sur WhatsApp, Facebook, LinkedIn…).
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://lateamcomm.fr"),
   title: { default: "La Team Comm, communication et sites web pour clubs de sport", template: "%s | La Team Comm" },
   description: "Affiches, résultats, photos, vidéos et sites web pour les clubs amateurs. Packs dès 290 € par mois, sites dès 490 €.",
   openGraph: { type: "website", locale: "fr_FR", siteName: "La Team Comm" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#0a0a0a", colorScheme: "dark" };
 

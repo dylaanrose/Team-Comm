@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   const { RESEND_API_KEY: key, SITE_URL: site } = process.env;
   const agence = process.env.MAIL_AGENCE || "studio@lateamcomm.fr";
   const from = process.env.MAIL_FROM || "La Team Comm <studio@lateamcomm.fr>";
-  const [pourAgence, pourClient] = mails(d, agence, site ? `${site.replace(/\/$/, "")}/brand/logo-email.png` : undefined);
+  const [pourAgence, pourClient] = mails(d, agence, site);
 
   if (!key) {
     if (process.env.NODE_ENV !== "production") {
