@@ -97,12 +97,12 @@ export const metiers: Row[] = [
   {
     title: "Affiches des rencontres",
     text: "L’annonce du match, la composition, le résultat. Chaque week-end, à vos couleurs.",
-    photo: { src: "/media/realisations/le-groupe.webp", ratio: "4/5", alt: "Affiche « Le groupe » de l’AS Bischoffsheim : les joueurs convoqués, poste par poste, avant le match contre Eckwersheim" },
+    photo: { src: "/media/realisations/affiche-faig.webp", ratio: "4/5", alt: "Affiche « Jour de match » de l’AS Bischoffsheim contre Illkirch-Graffenstaden FA 2 en Régional 3, le 25 octobre à 14 h 30 au stade municipal" },
   },
   {
     title: "Vidéos et interviews",
     text: "Reels dynamiques et parole aux joueurs, aux coachs, aux bénévoles. Format vertical.",
-    photo: { src: "/media/realisations/resume-match-2-poster.jpg", ratio: "4/5", alt: "Résumé de match de l’AS Bischoffsheim en Régional 3, interviews au bord du terrain", video: "/media/realisations/resume-match-2.mp4" },
+    photo: { src: "/media/realisations/video-faig-poster.jpg", ratio: "4/5", alt: "Vidéo du match contre Illkirch-Graffenstaden en Régional 3 : temps forts et interviews des joueurs au bord du terrain", video: "/media/realisations/video-faig.mp4" },
   },
 ];
 
