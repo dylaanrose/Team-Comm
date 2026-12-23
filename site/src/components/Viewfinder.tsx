@@ -29,39 +29,30 @@ export function Affiche({ preload }: { preload?: boolean }) {
   );
 }
 
-const Resultat = () => (
-  <div className="relative flex h-full flex-col justify-between p-6.5">
-    <Image src={photos.victoire.src} alt={photos.victoire.alt} fill sizes={sizes} className="object-cover object-top" />
-    <div className={shade} />
-    <div className="e relative text-bleu!">Résultat</div>
-    <div className="relative">
-      <div className="d text-[clamp(110px,12vw,160px)] leading-[.85]!">3 <span className="text-bleu">–</span> 1</div>
-      <div className="d mt-3 text-[38px] leading-none!">Victoire à domicile</div>
-      <div className="mt-2 text-sm text-blanc/80">Présenté par votre partenaire</div>
-    </div>
-  </div>
+const R = "/media/realisations/";
+/** Nos vraies affiches pour l'AS Bischoffsheim, montrées en entier ; la même image floutée remplit les bords. */
+const Poster = ({ src, alt, preload }: { src: string; alt: string; preload?: boolean }) => (
+  <>
+    <Image src={R + src} alt="" fill sizes={sizes} className="scale-110! object-cover opacity-60 blur-2xl" />
+    <Image src={R + src} alt={alt} fill sizes={sizes} preload={preload} className="object-contain" />
+  </>
 );
 
-const Interview = () => (
-  <div className="relative flex h-full flex-col justify-between p-6.5">
-    <LazyVideo src="/media/coach.mp4" poster="/media/coach-poster.jpg" className="absolute inset-0 size-full object-cover" />
-    <div className="absolute inset-0 bg-linear-to-t from-noir from-5% to-transparent to-50%" />
-    <div className="e relative text-blanc!">Interview d’après-match</div>
-    <div className="relative">
-      <div className="d text-[38px] leading-none!">Le coach au micro</div>
-      <div className="mt-2 text-sm text-blanc/80">Format vertical, sous-titré</div>
-    </div>
-  </div>
-);
+const affiches = [
+  { src: "jour-de-match.webp", label: "Voir l’affiche Jour de match", alt: "Affiche « Jour de match » : Molsheim Erno ES 2 contre l’AS Bischoffsheim, Régional 3, avec les logos des partenaires" },
+  { src: "resultats-week-end.webp", label: "Voir l’affiche des résultats", alt: "Affiche « Résultats du week-end » de l’AS Bischoffsheim : les scores des quatre équipes du club" },
+  { src: "le-groupe.webp", label: "Voir l’affiche du groupe", alt: "Affiche « Le groupe » : la liste des joueurs convoqués, poste par poste, avant le match contre Eckwersheim" },
+  { src: "affiche-match.webp", label: "Voir l’affiche de match photo", alt: "Affiche de match photo : un joueur de l’AS Bischoffsheim frappe le ballon, rendez-vous dimanche 23 novembre à Geispolsheim" },
+];
 
 export function Viewfinder() {
   return (
     <Slideshow
-      label="Exemples de visuels"
+      label="Nos réalisations pour l’AS Bischoffsheim"
       slides={[
-        { label: "Voir l’affiche de match", node: <Affiche preload /> },
-        { label: "Voir le visuel de résultat", node: <Resultat /> },
-        { label: "Voir la vidéo interview", node: <Interview /> },
+        ...affiches.slice(0, 1).map((f) => ({ label: f.label, node: <Poster {...f} preload /> })),
+        { label: "Voir la vidéo des joueurs", time: 15, node: <LazyVideo src={R + "video-fun.mp4"} poster={R + "video-fun-poster.jpg"} className="absolute inset-0 size-full object-cover" /> },
+        ...affiches.slice(1).map((f) => ({ label: f.label, node: <Poster {...f} /> })),
       ]}
       frame={(stage) => (
         <div className="corners-in relative p-6">

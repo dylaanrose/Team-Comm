@@ -54,6 +54,19 @@ export const photos = {
   telephone: { src: "/media/telephone-site.jpg", alt: "Le site d’un club fictif sur un téléphone, au bord du terrain" },
 } satisfies Record<string, Photo>;
 
+/** Les membres de la team, dans l'ordre d'affichage. */
+export const equipe = [
+  { nom: "Morgane", role: "Vidéo", taches: ["Résumés de match", "Réels", "TikTok", "Montage vidéo"], photo: { src: "/media/equipe/morgane.webp", alt: "Morgane, en robe violette, dans un parc au soleil" } },
+  { nom: "Elena", role: "Vidéo", taches: ["Résumés de match", "Réels", "TikTok", "Montage vidéo"], photo: { src: "/media/equipe/elena.webp", alt: "Elena, en veste noire et cravate, devant une grille en fer forgé" } },
+  { nom: "Dylan", role: "Affiches et visuels", taches: ["Affiches de match", "Annonce du groupe", "Résultats du week-end"], photo: { src: "/media/equipe/dylan.webp", alt: "Dylan, en sweat bleu marine, bras croisés devant un mur blanc" } },
+];
+
+/** Résumés de match réalisés pour l'AS Bischoffsheim. */
+export const resumes = [
+  { src: "/media/realisations/resume-match-1.mp4", poster: "/media/realisations/resume-match-1-poster.jpg", titre: "Résumé de match", contexte: "District 1", duree: "3 min" },
+  { src: "/media/realisations/resume-match-2.mp4", poster: "/media/realisations/resume-match-2-poster.jpg", titre: "Résumé de match", contexte: "Régional 3", duree: "2 min 45" },
+];
+
 export type Row = { title: string; text: string; photo?: Photo };
 
 export const constat: Row[] = [

@@ -1,7 +1,7 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 
-export type Slide = { label: string; node: ReactNode };
+export type Slide = { label: string; node: ReactNode; time?: number };
 
 /** Diaporama : la barre du repère actif sert de minuterie, sa fin d'animation passe à la suite. */
 export function Slideshow({ slides, frame, label }: { slides: Slide[]; frame: (stage: ReactNode) => ReactNode; label: string }) {
@@ -22,7 +22,7 @@ export function Slideshow({ slides, frame, label }: { slides: Slide[]; frame: (s
       <div className="mt-2 flex items-center justify-center gap-1">
         {slides.map((s, i) => (
           <button key={s.label} type="button" aria-label={s.label} aria-current={i === active}
-            onClick={() => setActive(i)} className="flex size-11 cursor-pointer items-center justify-center">
+            onClick={() => setActive(i)} style={s.time ? ({ "--slide-time": `${s.time}s` } as CSSProperties) : undefined} className="flex size-11 cursor-pointer items-center justify-center">
             <span className="tick"><i onAnimationEnd={() => setActive((active + 1) % slides.length)} /></span>
           </button>
         ))}

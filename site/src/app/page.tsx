@@ -1,11 +1,13 @@
 import { Cinema } from "@/components/Cinema";
 import { Contact } from "@/components/Contact";
+import { Equipe } from "@/components/Equipe";
 import { Faq } from "@/components/Faq";
 import { GrandChelem } from "@/components/GrandChelem";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { OffersList } from "@/components/OffersList";
 import { Resultats } from "@/components/Resultats";
+import { Resumes } from "@/components/Resumes";
 import { RowList } from "@/components/RowList";
 import { Section } from "@/components/Section";
 import { Showcase } from "@/components/Showcase";
@@ -27,8 +29,10 @@ export default function Accueil() {
       <GrandChelem />
       <Section light id="methode" n="04" label="Méthode" title="Un démarrage en quatre étapes"><Steps items={etapesAccueil} /></Section>
       <Section id="realisations" n="05" label="Réalisations" title="Ce que ça donne sur le terrain"><Showcase /></Section>
-      <Section light id="faq" n="06" label="Questions" title="Ce que les clubs nous demandent"><Faq items={faqAccueil} /></Section>
-      <Contact n="07" />
+      <Section light id="videos" n="06" label="Vidéos" title="Nos résumés de match"><Resumes /></Section>
+      <Section id="equipe" n="07" label="Équipe" title="Ceux qui font vos contenus"><Equipe /></Section>
+      <Section light id="faq" n="08" label="Questions" title="Ce que les clubs nous demandent"><Faq items={faqAccueil} /></Section>
+      <Contact n="09" />
     </>
   );
 }
