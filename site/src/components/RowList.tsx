@@ -7,7 +7,9 @@ import { LazyVideo } from "./LazyVideo";
 
 function Media({ p, sizes }: { p: Photo; sizes: string }) {
   return p.video
-    ? <><LazyVideo src={p.video} poster={p.src} className="size-full object-cover" /><span className="sr-only">{p.alt}</span></>
+    ? <>{/* vidéo verticale montrée entière, son image floutée remplit les côtés */}
+        <Image src={p.src} alt="" fill sizes={sizes} className="scale-110 object-cover opacity-60 blur-2xl" />
+        <LazyVideo src={p.video} poster={p.src} className="relative size-full object-contain" /><span className="sr-only">{p.alt}</span></>
     : <Image src={p.src} alt={p.alt} fill sizes={sizes} className={p.contain ? "object-contain object-top" : "object-cover"} />;
 }
 
