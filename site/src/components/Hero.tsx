@@ -40,7 +40,7 @@ export function Hero({ eyebrow, lines, lead, cta, alt = { label: "Réserver 20 m
             <SkewLink href={alt.href} variant="line">{alt.label}</SkewLink>
           </div>
         </div>
-        <div className={`in mx-auto w-full min-w-0 flex-[1_1_400px] ${wideAside ? "max-w-[560px]" : "max-w-[440px]"}`} style={{ "--i": 3 } as React.CSSProperties}>{aside}</div>
+        <div className={`in mx-auto w-full min-w-0 flex-[1_1_440px] ${wideAside ? "max-w-[560px]" : "max-w-[480px]"}`} style={{ "--i": 3 } as React.CSSProperties}>{aside}</div>
       </div>
       {children}
     </section>

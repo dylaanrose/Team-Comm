@@ -1,22 +1,24 @@
 "use client";
 import { useState, type CSSProperties, type ReactNode } from "react";
 
-export type Slide = { label: string; node: ReactNode; time?: number };
+type Ctx = { active: boolean; hold: (on: boolean) => void };
+export type Slide = { label: string; node: ReactNode | ((c: Ctx) => ReactNode); time?: number };
 
 /** Diaporama : la barre du repère actif sert de minuterie, sa fin d'animation passe à la suite. */
 export function Slideshow({ slides, frame, label }: { slides: Slide[]; frame: (stage: ReactNode) => ReactNode; label: string }) {
   const [active, setActive] = useState(0);
   const [stopped, setStopped] = useState(false);
   const [hover, setHover] = useState(false);
+  const [held, setHeld] = useState(false); // une vidéo avec le son retient le diaporama
   const stage = (
     <div className="slides">
       {slides.map((s, i) => (
-        <div key={s.label} className="slide" data-active={i === active} inert={i !== active}>{s.node}</div>
+        <div key={s.label} className="slide" data-active={i === active} inert={i !== active}>{typeof s.node === "function" ? s.node({ active: i === active, hold: setHeld }) : s.node}</div>
       ))}
     </div>
   );
   return (
-    <div role="group" aria-roledescription="diaporama" aria-label={label} data-paused={stopped || hover}
+    <div role="group" aria-roledescription="diaporama" aria-label={label} data-paused={stopped || hover || held}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)} onPointerLeave={() => setHover(false)}>
       {frame(stage)}
       <div className="mt-2 flex items-center justify-center gap-1">
