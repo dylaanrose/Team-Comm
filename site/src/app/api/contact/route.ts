@@ -19,15 +19,17 @@ export async function POST(request: Request) {
   const d = lire(data);
   if ("error" in d) return Response.json({ error: d.error }, { status: 400 });
 
-  const { RESEND_API_KEY: key, MAIL_FROM: from, MAIL_AGENCE: agence, SITE_URL: site } = process.env;
-  const [pourAgence, pourClient] = mails(d, agence ?? "", site ? `${site.replace(/\/$/, "")}/brand/logo-email.png` : undefined);
+  const { RESEND_API_KEY: key, SITE_URL: site } = process.env;
+  const agence = process.env.MAIL_AGENCE || "studio@lateamcomm.fr";
+  const from = process.env.MAIL_FROM || "La Team Comm <studio@lateamcomm.fr>";
+  const [pourAgence, pourClient] = mails(d, agence, site ? `${site.replace(/\/$/, "")}/brand/logo-email.png` : undefined);
 
-  if (!key || !from || !agence) {
+  if (!key) {
     if (process.env.NODE_ENV !== "production") {
       console.info("[contact] envoi non configuré, demande reçue :", pourAgence.subject);
       return Response.json({ ok: true, demo: true });
     }
-    console.error("[contact] RESEND_API_KEY, MAIL_FROM ou MAIL_AGENCE manquant");
+    console.error("[contact] RESEND_API_KEY manquant");
     return Response.json({ error: "L’envoi n’est pas encore configuré." }, { status: 503 });
   }
 
