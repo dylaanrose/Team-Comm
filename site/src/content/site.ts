@@ -36,7 +36,8 @@ export const packOptions: { value: PackName; label: string; monthly?: boolean }[
   { value: "Pack sur mesure", label: "Je crée mon pack : pack sur mesure, sur devis" },
 ];
 
-export type Photo = { src: string; alt: string };
+/** contain : image montrée en entière (planche, capture) ; video : boucle muette, src sert d'image d'attente ; ratio : format sur mobile (3/2 par défaut). */
+export type Photo = { src: string; alt: string; contain?: boolean; video?: string; ratio?: string };
 
 export const photos = {
   terrain: { src: "/media/terrain.jpg", alt: "Terrain de football amateur vide, de nuit, sous les projecteurs" },
@@ -90,23 +91,18 @@ export const constat: Row[] = [
 export const metiers: Row[] = [
   {
     title: "Image de marque",
-    text: "Logo, couleurs, typographies : une identité qu’on reconnaît au premier regard.",
-    photo: photos.mediaday,
+    text: "Logo, couleurs, typographies : une identité qu’on reconnaît au premier regard.",
+    photo: { src: "/media/realisations/identite-bischoffsheim.webp", ratio: "1312/1057", alt: "Planche d’identité « Maison × Mixte » pour l’AS Bischoffsheim : palette rouge, noir et or, typographies, prochain match, équipes, boutique, événements et partenaires", contain: true },
   },
   {
     title: "Affiches des rencontres",
     text: "L’annonce du match, la composition, le résultat. Chaque week-end, à vos couleurs.",
-    photo: photos.joueur,
-  },
-  {
-    title: "Photos des rencontres",
-    text: "Un reportage au bord du terrain, retouché et livré sous 48 à 72 heures.",
-    photo: photos.tacle,
+    photo: { src: "/media/realisations/le-groupe.webp", ratio: "4/5", alt: "Affiche « Le groupe » de l’AS Bischoffsheim : les joueurs convoqués, poste par poste, avant le match contre Eckwersheim" },
   },
   {
     title: "Vidéos et interviews",
     text: "Reels dynamiques et parole aux joueurs, aux coachs, aux bénévoles. Format vertical.",
-    photo: photos.hero,
+    photo: { src: "/media/realisations/resume-match-2-poster.jpg", ratio: "4/5", alt: "Résumé de match de l’AS Bischoffsheim en Régional 3, interviews au bord du terrain", video: "/media/realisations/resume-match-2.mp4" },
   },
 ];
 

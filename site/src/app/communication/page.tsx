@@ -32,7 +32,7 @@ export default function Communication() {
           ))}
         </div>
       </Hero>
-      <Section light id="metiers" n="01" label="Métiers" title="Quatre métiers, une équipe"><RowList rows={metiers} /></Section>
+      <Section light id="metiers" n="01" label="Métiers" title="Trois métiers, une équipe"><RowList rows={metiers} /></Section>
       <Section id="packs" n="02" label="Packs" title="Quatre packs, deux façons de travailler"><PackToggle /></Section>
       <Section light id="sur-mesure" n="03" label="Sur mesure" title="Je crée mon pack"><PackBuilder /></Section>
       <Section id="financement" n="04" label="Financement" raised><Financing /></Section>
