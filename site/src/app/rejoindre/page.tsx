@@ -33,7 +33,7 @@ export default function Rejoindre() {
             </article>
           ))}
         </div>
-        <p className="mt-6 text-center text-[15px] text-muted">Les pourcentages sont détaillés pendant l’entretien. Le club est facturé par Eclipsia (communication) ou Agoria (sites web), et tu factures ta part à celle des deux qui porte la mission.</p>
+        <p className="mt-6 text-center text-[15px] text-muted">Les pourcentages sont détaillés pendant l’entretien.</p>
       </Section>
       <Section id="profils" n="04" label="Profils" title="On ne prend pas tout le monde">
         <div className="mt-11 grid gap-x-14 gap-y-10 md:grid-cols-2">

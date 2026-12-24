@@ -331,7 +331,7 @@ export const faqTeam = [
   { q: "Il faut du matériel professionnel\u00a0?", a: "Non. Un téléphone récent et un micro-cravate suffisent pour commencer. On regarde ce que tu fais, pas ce avec quoi tu le fais." },
   { q: "Combien je peux gagner\u00a0?", a: "Ça dépend du nombre de missions que tu prends et des clubs que tu apportes. Les pourcentages sont détaillés pendant l’entretien." },
   { q: "La formation est payante\u00a0?", a: "Non. Elle est gratuite, obligatoire, et réservée aux candidats retenus après l’entretien et le test." },
-  { q: "Qui gère la relation avec le club\u00a0?", a: "Le contrat est signé et facturé par l’entreprise de la team qui porte la prestation : Eclipsia pour la communication, Agoria pour les sites web. Toi, tu es l’interlocuteur du club sur le terrain, et tu factures ta part à cette entreprise." },
+  { q: "Qui gère la relation avec le club\u00a0?", a: "Toi, tu es l’interlocuteur du club sur le terrain." },
   { q: "Quels secteurs recherchez-vous\u00a0?", a: "Nous recrutons dans toute l’Alsace. Tu es plus loin\u00a0? Candidate quand même : on garde ton profil pour la suite." },
 ];
 
