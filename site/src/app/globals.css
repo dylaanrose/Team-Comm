@@ -362,6 +362,14 @@ summary span:first-child { transition: translate 0.4s var(--ease-expo); }
 .step-in { animation: step-in 0.5s var(--ease-expo); }
 @keyframes step-in { from { opacity: 0; translate: 28px 0; } }
 
+/* ---------- Pages légales ---------- */
+.legal { max-width: 72ch; font-size: 16px; color: #c9c9d4; }
+.legal > * + * { margin-top: 0.9em; }
+.legal ul { list-style: disc; padding-left: 1.2em; }
+.legal li + li { margin-top: 0.4em; }
+.legal a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.legal strong { color: var(--color-blanc); font-weight: 600; }
+
 /* ---------- Je crée mon pack ---------- */
 .stepper button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--color-blanc); font-size: 22px; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; }
 .stepper button:disabled { opacity: 0.3; cursor: default; }

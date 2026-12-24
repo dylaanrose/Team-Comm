@@ -16,7 +16,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap gap-x-7 gap-y-1 text-[15px]">
           <Link href="/" className={a}>Accueil</Link><Link href="/communication" className={a}>Communication</Link><Link href="/site-web" className={a}>Site web</Link><Link href="/rejoindre" className={a}>Rejoindre la team</Link><a href={anchor(path, "#contact")} className={a}>Contact</a>
-          <span className="py-3 text-muted">[Mentions légales]</span>
+          <Link href="/mentions-legales" className={a}>Mentions légales</Link><Link href="/cgv" className={a}>CGV</Link>
         </div>
         <div className="text-sm text-muted">© 2026 La Team Comm</div>
       </div>

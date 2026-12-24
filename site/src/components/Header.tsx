@@ -22,8 +22,9 @@ function Timecode() {
   return <span aria-hidden="true" className="hidden min-[73.75rem]:block"><span className="rec text-muted tabular-nums"><span ref={ref}>00:00:00:00</span></span></span>;
 }
 
-/** Sur /rejoindre, les ancres des pages clubs (#contact, #grand-chelem) renvoient vers l'accueil. */
-export const anchor = (path: string, href: string) => (href.startsWith("#") && path === "/rejoindre" ? `/${href}` : href);
+/** Sur les pages sans ces sections, les ancres des pages clubs (#contact, #grand-chelem) renvoient vers l'accueil. */
+const sansAncres = ["/rejoindre", "/mentions-legales", "/cgv"];
+export const anchor = (path: string, href: string) => (href.startsWith("#") && sansAncres.includes(path) ? `/${href}` : href);
 
 export function Header() {
   const path = usePathname();
@@ -60,7 +61,7 @@ export function Header() {
           })}
         </nav>
         <div className="flex items-center gap-2">
-          <SkewLink href={team ? "#candidature" : "#contact"} small>{team ? "Postuler" : "Parler de mon club"}</SkewLink>
+          <SkewLink href={team ? "#candidature" : anchor(path, "#contact")} small>{team ? "Postuler" : "Parler de mon club"}</SkewLink>
           <button type="button" className="flex size-11 cursor-pointer flex-col items-center justify-center gap-1.5 md:hidden" aria-label="Ouvrir le menu" onClick={() => menu.current?.showModal()}>
             <i className="h-0.5 w-6 -skew-x-[20deg] bg-blanc" /><i className="h-0.5 w-6 -skew-x-[20deg] bg-blanc" />
           </button>
